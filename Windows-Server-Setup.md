@@ -85,7 +85,7 @@ With:
 **13.Run**
    * Open Google Chrome and enter `localhost/admin` in the address bar.
    * Login with the admin credentials provided during initialization.
-   * Click Sites -> example.com and enter
+   * Click Sites -> example.com and set
       - Domain name: `localhost`
       - Display name: `localhost`
    * Click save
