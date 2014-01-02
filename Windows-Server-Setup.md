@@ -94,8 +94,8 @@ With:
    `>manage.py collectstatic`
    `Yes`
 
-* Troubleshooting
-* * Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
+### Troubleshooting
+* Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
      Solution: Try rebooting
-* * Clients can’t connect to server
+* Clients can’t connect to server
     Try turning off windows firewall – if that works then need to create inbound rule to allow tcp connections on port 80.
