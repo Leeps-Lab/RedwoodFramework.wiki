@@ -20,7 +20,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
      `LoadModule wsgi_module modules/mod_wsgi.so` at the end of the list of `LoadModule ...` lines.
 
 **4. Install GoLang**
-   * Download and install go1.0.3 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/go1.1rc2.windows-386.msi or http://code.google.com/p/go/downloads/list
+   * Download go1.0.3 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/go1.1rc2.windows-386.msi or http://code.google.com/p/go/downloads/list
+   * Run and install using all default settings.
 
 **5. Install Redis**
    * Download and install Redis 2.4.6 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/redis-2.4.6-setup-32-bit.exe or https://github.com/rgl/redis/downloads
