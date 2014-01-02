@@ -46,20 +46,22 @@ html/user/install.html
    and `/var/redwood/log.txt` with `C:\www\redwood\log.txt`
 
 9. Install Router
-   * Create directory C:\www\redwood\go\src
-   * Add folders:
-     * redis-go containing redis.go from github.com/etherealmachine/redis-go
-     * websocket containing source from
+   * Create directory `C:\www\redwood\go\src`
+   * Create new folders:
+     * redis-go  
+       containing file redis.go from github.com/etherealmachine/redis-go
+     * websocket  
+       containing source files from
        http://code.google.com/p/go/source/browse/?repo=net#hg%2Fwebsocket
-     * expecon-router containing files copied from C:\www\redwood\expecon-router\
-       Make sure files in C:\www\redwood\expecon-router\ are latest STABLE version
+     * expecon-router  
+       containing files copied from C:\www\redwood\expecon-router\
 
-   * Create system environment variable: GOPATH=C:\www\redwood\go\
+   * Create system environment variable: `GOPATH=C:\www\redwood\go\`
    * Modify C:\www\redwood\go\src\expecon-router\main.go:
    replace `code.google.com/p/go.net/websocket` with `websocket`
    and `github.com/etherealmachine/redis-go` with `redis-go`
 
-   * In command prompt navigate to C:\www\redwood\go\src\expecon-router and run >go install
+   * In command prompt navigate to C:\www\redwood\go\src\expecon-router and run `>go install`
    * Double click `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
    * Create shortcut to `C:\www\redwood\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
 
