@@ -69,12 +69,12 @@ html/user/install.html
    * Overwrite contents of `C:\Program Files\Apache Software Foundation\Apache2.2\conf\extra\httpd-vhosts.conf`
 With:
    `<VirtualHost *:80>`  
-     `ServerName redwood.example.com`  
-     `ServerAdmin admin@example.com`  
-     `WSGIScriptAlias / C:/www/redwood/apache/django.wsgi`  
-     `Alias /static C:/www/redwood/static`  
+      `ServerName redwood.example.com`  
+      `ServerAdmin admin@example.com`  
+      `WSGIScriptAlias / C:/www/redwood/apache/django.wsgi`  
+      `Alias /static C:/www/redwood/static`  
    `</VirtualHost>`  
-   * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment line: `Include conf/extra/httpd-vhosts.conf`
+   * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment the line: `Include conf/extra/httpd-vhosts.conf`
 
 11. Install Django
    * Download Django-1.4.2.tar.gz from https://www.djangoproject.com/download/
