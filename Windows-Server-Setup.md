@@ -40,15 +40,10 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    (Also replace the path further down in the file where it says _This should be changed to whatever you set DocumentRoot to._)
 
 **8. Apache Config**
-   * Download http://leeps.ucsc.edu/redwood-wiki/raw-attachment/wiki/ServerSetup/apache.tar.gz
-   * Unzip (with 7zip or something) to folder `C:\www\redwood\apache\`
-   (Should contain 2 files: config.json and django.wsgi)
-   * Modify C:\www\redwood\apache\django.wsgi:
-   replace `/var/www` with `C:/www`
-   and `/var/www/redwood` with `C:/www/redwood`
-   * Modify C:\www\redwood\apache\config.json:
-   Replace `/var/www/redwood/redwood.db` with `C:/www/redwood/redwood.db`
-   and `/var/redwood/log.txt` with `C:/www/redwood/log.txt`
+   * Download https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/apache.zip
+   * Unzip to folder `C:\www\redwood\apache\`
+   (Contains 2 files: config.json and django.wsgi)
+   (If installing in a directory other than C:\www\redwood\ then update the paths in both files)
 
 **9. Install Router**
    * Create directory `C:\www\redwood\go\src`
