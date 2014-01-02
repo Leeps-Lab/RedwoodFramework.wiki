@@ -6,14 +6,14 @@ _Install direectory is assumed to be_ `C:\www\redwood\`
    * Add system environment variable: `PYTHONPATH=C:\www\redwood\`
 
 2. Install Apache
-   * Download httpd-2.2.22-win32-x86-openssl-0.9.8t.msi from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
+   * Download `httpd-2.2.22-win32-x86-openssl-0.9.8t.msi` from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
    * Install with all defaults
 
 3. Install mod_wsgi
    * Download mod_wsgi-win32-ap22py27-3.3.so from http://code.google.com/p/modwsgi/downloads/list
-   * Rename file to mod_wsgi.so and copy to C:\Program Files\Apache Software Foundation\Apache2.2\modules
-   * Add the line: LoadModule wsgi_module modules/mod_wsgi.so
-   to C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf
+   * Rename file to `mod_wsgi.so` and copy to `C:\Program Files\Apache Software Foundation\Apache2.2\modules`
+   * Add the line: `LoadModule wsgi_module modules/mod_wsgi.so`
+   to `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`
 
 4. Install GoLang
    * Download and install go1.0.3.windows-386.msi from http://code.google.com/p/go/downloads/list
@@ -28,15 +28,15 @@ html/user/install.html
    * Run `> setup.py install`
 
 7. Copy Source
-   * Copy source code to C:\www\redwood\
-   * Create empty file log.txt in C:\www\redwood\
-   * In C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf, set DocumentRoot to
-   C:\Users\User\Desktop\Projects\Redwood\www
+   * Copy source code to `C:\www\redwood\`
+   * Create empty file log.txt in `C:\www\redwood\`
+   * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, set `DocumentRoot` to
+   `C:\Users\User\Desktop\Projects\Redwood\www`
    (Also replace path further down in httpd.conf that should always be the same as DocumentRoot)
 
 8. Apache Config
    * Download http://leeps.ucsc.edu/redwood-wiki/raw-attachment/wiki/ServerSetup/apache.tar.gz
-   * Unzip (with 7zip or something) to folder C:\www\redwood\apache\
+   * Unzip (with 7zip or something) to folder `C:\www\redwood\apache\`
    (Should contain 2 files: config.json and django.wsgi)
    * Modify C:\www\redwood\apache\django.wsgi:
    replace `/var/www` with `C:\Users\User\Desktop\Projects\Redwood\www`
