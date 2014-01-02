@@ -36,7 +36,7 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    * Navigate to https://github.com/RedwoodAdmin/RedwoodFramework?source=c and click Download ZIP.
    * Extract the contents of the zip to `C:\www\redwood\`
    * Create empty file log.txt in `C:\www\redwood\`
-   * Open `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, and change the `DocumentRoot` path to `C:/Users/User/Desktop/Projects/Redwood/www`
+   * Open `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, and change the `DocumentRoot` path to `C:/www`
    (Also replace the path further down in the file where it says _This should be changed to whatever you set DocumentRoot to._)
 
 **8. Apache Config**
