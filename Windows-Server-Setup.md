@@ -44,8 +44,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    * Unzip (with 7zip or something) to folder `C:\www\redwood\apache\`
    (Should contain 2 files: config.json and django.wsgi)
    * Modify C:\www\redwood\apache\django.wsgi:
-   replace `/var/www` with `C:\Users\User\Desktop\Projects\Redwood\www`
-   and `/var/www/redwood` with `C:\www\redwood\`
+   replace `/var/www` with `C:/www`
+   and `/var/www/redwood` with `C:/www/redwood`
    * Modify C:\www\redwood\apache\config.json:
    Replace `/var/www/redwood/redwood.db` with `C:\www\redwood\redwood.db`
    and `/var/redwood/log.txt` with `C:\www\redwood\log.txt`
