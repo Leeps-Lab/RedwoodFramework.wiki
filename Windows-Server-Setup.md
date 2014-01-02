@@ -1,13 +1,17 @@
-_Install directory is assumed to be_ `C:\www\redwood\`
+_For this guide, the install directory is assumed to be_ `C:\www\redwood\`
 
 **1. Install Python**  
    * Download Python 2.7.3 for Windows from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/python-2.7.3.msi or http://www.python.org/download/
+   * Run and install using all default settings.
    * Add `C:\Python27\` to Path environment variable
    * Add system environment variable: `PYTHONPATH=C:\www\redwood\`
 
 **2. Install Apache**
    * Download Apache 2.2 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/httpd-2.2.22-win32-x86-openssl-0.9.8t.msi or http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
-   * Install with all defaults
+   * Run and install using all default settings and the following inputs where required:
+      * Network Domain: `localhost`
+      * Server Name: `localhost`
+      * Administrator's email address: any email address you would like to use.
 
 **3. Install mod_wsgi**
    * Download mod_wsgi-win32-ap22py27-3.3.so from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/mod_wsgi-win32-ap22py27-3.3.so or http://code.google.com/p/modwsgi/downloads/list
