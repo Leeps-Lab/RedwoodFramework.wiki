@@ -66,8 +66,8 @@ With:
 
 **11.Install Django**
    * Download Django 1.4.2 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/Django-1.4.2.zip or https://www.djangoproject.com/download/
-   * Untar using 7zip.
-   * In command prompt, navigate to unzipped folder and run `>setup.py install`
+   * Unzip and navigate to the resulting folder in a command prompt.
+   * run `>setup.py install`
    (This will install Django in your Python installation’s site-packages directory)
 
 **12.Start**
