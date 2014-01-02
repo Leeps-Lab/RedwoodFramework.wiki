@@ -69,7 +69,7 @@ With:
    * run `>setup.py install`
    (This will install Django in your Python installation’s site-packages directory)
 
-**12.Start**
+**12.Initialize**
    * Restart Apache
    * Start Redis service (service manager)
    * Run `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
@@ -81,6 +81,14 @@ With:
       * `password: ubcecon` (or any other password)
    * `>manage.py collectstatic`
       * `Yes`
+
+**13.Run**
+   * Open a browser and enter `localhost/admin` in the address bar.
+   * Login with the admin credentials provided during initialization.
+   * Click Sites -> example.com and enter
+      - Domain name: `localhost`
+      - Display name: `localhost`
+   * Click save
 
 **Troubleshooting**
 * Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
