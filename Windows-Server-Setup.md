@@ -65,15 +65,15 @@ html/user/install.html
    * Double click `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
    * Create shortcut to `C:\www\redwood\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
 
-10. Apache Virtual Host
+10.Apache Virtual Host
    * Overwrite contents of `C:\Program Files\Apache Software Foundation\Apache2.2\conf\extra\httpd-vhosts.conf`
 With:
-   `<VirtualHost *:80>
-     ServerName redwood.example.com
-     ServerAdmin admin@example.com
-     WSGIScriptAlias / C:/www/redwood/apache/django.wsgi
-     Alias /static C:/www/redwood/static
-   </VirtualHost>`
+   `<VirtualHost *:80>`  
+     `ServerName redwood.example.com`  
+     `ServerAdmin admin@example.com`  
+     `WSGIScriptAlias / C:/www/redwood/apache/django.wsgi`  
+     `Alias /static C:/www/redwood/static`  
+   `</VirtualHost>`  
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment line: `Include conf/extra/httpd-vhosts.conf`
 
 11. Install Django
