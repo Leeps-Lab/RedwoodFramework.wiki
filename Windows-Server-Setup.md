@@ -28,7 +28,8 @@ html/user/install.html
    * Run `> setup.py install`
 
 **7. Copy Source**
-   * Copy source code to `C:\www\redwood\`
+   * Navigate to https://github.com/RedwoodAdmin/RedwoodFramework?source=c and click Download ZIP.
+   * Extract the contents of the zip to `C:\www\redwood\`
    * Create empty file log.txt in `C:\www\redwood\`
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, set `DocumentRoot` to
    `C:\Users\User\Desktop\Projects\Redwood\www`
