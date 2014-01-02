@@ -1,15 +1,15 @@
 _Install directory is assumed to be_ `C:\www\redwood\`
 
-1. Install Python  
+**1. Install Python**  
    * Download Python 2.7.4 for Windows from http://www.python.org/download/
    * Add `C:\Python27\` to Path environment variable
    * Add system environment variable: `PYTHONPATH=C:\www\redwood\`
 
-2. Install Apache
+**2. Install Apache**
    * Download `httpd-2.2.22-win32-x86-openssl-0.9.8t.msi` from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
    * Install with all defaults
 
-3. Install mod_wsgi
+**3. Install mod_wsgi**
    * Download mod_wsgi-win32-ap22py27-3.3.so from http://code.google.com/p/modwsgi/downloads/list
    * Rename file to `mod_wsgi.so` and copy to `C:\Program Files\Apache Software Foundation\Apache2.2\modules`
    * Add the line: `LoadModule wsgi_module modules/mod_wsgi.so`
