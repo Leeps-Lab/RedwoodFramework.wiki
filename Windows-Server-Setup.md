@@ -83,7 +83,7 @@ With:
       * `Yes`
 
 **13.Run**
-   * Open a browser and enter `localhost/admin` in the address bar.
+   * Open Google Chrome and enter `localhost/admin` in the address bar.
    * Login with the admin credentials provided during initialization.
    * Click Sites -> example.com and enter
       - Domain name: `localhost`
