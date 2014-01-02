@@ -1,7 +1,7 @@
 Welcome to the RedwoodFramework wiki!
 
 ## Setup Redwood
-[Ubuntu](Ubuntu Server Setup)
+[Ubuntu](wiki/Ubuntu Server Setup)
 
 ## Create Experiments
 
