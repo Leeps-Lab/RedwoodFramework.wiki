@@ -46,16 +46,6 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    (If installing in a directory other than C:\www\redwood\ then update the paths in both files)
 
 **9. Install Router**
-   * Create directory `C:\www\redwood\go\src`
-   * Create new folders:
-     * redis-go  
-       containing file redis.go from github.com/etherealmachine/redis-go
-     * websocket  
-       containing source files from
-       http://code.google.com/p/go/source/browse/?repo=net#hg%2Fwebsocket
-     * expecon-router  
-       containing files copied from C:\www\redwood\expecon-router\
-
    * Create system environment variable: `GOPATH=C:\www\redwood\go\`
    * Modify C:\www\redwood\go\src\expecon-router\main.go:
    replace `code.google.com/p/go.net/websocket` with `websocket`
