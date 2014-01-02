@@ -1,9 +1,9 @@
 _Install direectory is assumed to be_ `C:\www\redwood\`
 
 1. Install Python  
-   * Download Python 2.7.4 for Windows from `http://www.python.org/download/`
+   * Download Python 2.7.4 for Windows from http://www.python.org/download/
    * Add `C:\Python27\` to Path environment variable
-   * Add system environment variable: PYTHONPATH=C:\www\redwood\
+   * Add system environment variable: `PYTHONPATH=C:\www\redwood\`
 
 2. Install Apache
    * Download httpd-2.2.22-win32-x86-openssl-0.9.8t.msi from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
