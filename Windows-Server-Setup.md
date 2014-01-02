@@ -16,8 +16,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
 **3. Install mod_wsgi**
    * Download mod_wsgi-win32-ap22py27-3.3.so from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/mod_wsgi-win32-ap22py27-3.3.so or http://code.google.com/p/modwsgi/downloads/list
    * Rename file to `mod_wsgi.so` and copy to `C:\Program Files\Apache Software Foundation\Apache2.2\modules`
-   * Add the line: `LoadModule wsgi_module modules/mod_wsgi.so`
-   to `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`
+   * Open `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf` and add the line:
+     `LoadModule wsgi_module modules/mod_wsgi.so` at the end of the list of `LoadModule ...` lines.
 
 **4. Install GoLang**
    * Download and install go1.0.3 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/go1.1rc2.windows-386.msi or http://code.google.com/p/go/downloads/list
