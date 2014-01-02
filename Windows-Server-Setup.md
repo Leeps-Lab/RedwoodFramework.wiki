@@ -54,8 +54,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
 **10.Apache Virtual Host**
    * Overwrite contents of `C:\Program Files\Apache Software Foundation\Apache2.2\conf\extra\httpd-vhosts.conf`
 With:  
-   `<VirtualHost *:80>   
-       ServerName redwood.example.com  
+   `<VirtualHost *:80> \
+       ServerName redwood.example.com  \
        ServerAdmin admin@example.com  
        WSGIScriptAlias / C:/www/redwood/apache/django.wsgi  
        Alias /static C:/www/redwood/static  
