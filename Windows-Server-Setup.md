@@ -24,7 +24,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    * Run and install using all default settings.
 
 **5. Install Redis**
-   * Download and install Redis 2.4.6 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/redis-2.4.6-setup-32-bit.exe or https://github.com/rgl/redis/downloads
+   * Download Redis 2.4.6 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/redis-2.4.6-setup-32-bit.exe or https://github.com/rgl/redis/downloads
+   * Run and install using all default settings.
 
 **6. Install Python-redis interface**
    * Download Python-redis-2.7.4 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/andymccurdy-redis-py-2.7.4-7-g57f92d9.zip or http://kushal.fedorapeople.org/redispy/html/user/install.html
@@ -35,9 +36,8 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
    * Navigate to https://github.com/RedwoodAdmin/RedwoodFramework?source=c and click Download ZIP.
    * Extract the contents of the zip to `C:\www\redwood\`
    * Create empty file log.txt in `C:\www\redwood\`
-   * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, set `DocumentRoot` to
-   `C:\Users\User\Desktop\Projects\Redwood\www`
-   (Also replace path further down in httpd.conf that should always be the same as DocumentRoot)
+   * Open `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, and change the `DocumentRoot` path to `C:/Users/User/Desktop/Projects/Redwood/www`
+   (Also replace the path further down in the file where it says _This should be changed to whatever you set DocumentRoot to._)
 
 **8. Apache Config**
    * Download http://leeps.ucsc.edu/redwood-wiki/raw-attachment/wiki/ServerSetup/apache.tar.gz
