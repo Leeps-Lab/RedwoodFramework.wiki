@@ -15,26 +15,26 @@ _Install directory is assumed to be_ `C:\www\redwood\`
    * Add the line: `LoadModule wsgi_module modules/mod_wsgi.so`
    to `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`
 
-4. Install GoLang
+**4. Install GoLang**
    * Download and install go1.0.3.windows-386.msi from http://code.google.com/p/go/downloads/list
 
-5. Install Redis
+**5. Install Redis**
    * Download and install redis-2.4.6-setup-32-bit.exe from https://github.com/rgl/redis/downloads
 
-6. Install Python-redis interface
+**6. Install Python-redis interface**
    * Download andymccurdy-redis-py-2.7.4-7-g57f92d9.zip from http://kushal.fedorapeople.org/redispy/
 html/user/install.html
    * Unzip and navigate to folder in command prompt.
    * Run `> setup.py install`
 
-7. Copy Source
+**7. Copy Source**
    * Copy source code to `C:\www\redwood\`
    * Create empty file log.txt in `C:\www\redwood\`
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, set `DocumentRoot` to
    `C:\Users\User\Desktop\Projects\Redwood\www`
    (Also replace path further down in httpd.conf that should always be the same as DocumentRoot)
 
-8. Apache Config
+**8. Apache Config**
    * Download http://leeps.ucsc.edu/redwood-wiki/raw-attachment/wiki/ServerSetup/apache.tar.gz
    * Unzip (with 7zip or something) to folder `C:\www\redwood\apache\`
    (Should contain 2 files: config.json and django.wsgi)
@@ -45,7 +45,7 @@ html/user/install.html
    Replace `/var/www/redwood/redwood.db` with `C:\www\redwood\redwood.db`
    and `/var/redwood/log.txt` with `C:\www\redwood\log.txt`
 
-9. Install Router
+**9. Install Router**
    * Create directory `C:\www\redwood\go\src`
    * Create new folders:
      * redis-go  
@@ -65,7 +65,7 @@ html/user/install.html
    * Double click `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
    * Create shortcut to `C:\www\redwood\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
 
-10.Apache Virtual Host
+**10.Apache Virtual Host**
    * Overwrite contents of `C:\Program Files\Apache Software Foundation\Apache2.2\conf\extra\httpd-vhosts.conf`
 With:
    `<VirtualHost *:80>`  
@@ -76,13 +76,13 @@ With:
    `</VirtualHost>`  
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment the line: `Include conf/extra/httpd-vhosts.conf`
 
-11.Install Django
+**11.Install Django**
    * Download Django-1.4.2.tar.gz from https://www.djangoproject.com/download/
    * Untar using 7zip.
    * In command prompt, navigate to unzipped folder and run `>setup.py install`
    (This will install Django in your Python installation’s site-packages directory)
 
-12.Start
+**12.Start**
    * Restart Apache
    * Start Redis service (service manager)
    * In command prompt navigate to C:\www\redwood\ and run:
@@ -94,7 +94,7 @@ With:
    `>manage.py collectstatic`
    `Yes`
 
-### Troubleshooting
+**Troubleshooting**
 * Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
      Solution: Try rebooting
 * Clients can’t connect to server
