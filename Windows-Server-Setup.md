@@ -80,7 +80,7 @@ With:
       * email: `admin@localhost.com` (or any other email)
       * `password: ubcecon` (or any other password)
    * `>manage.py collectstatic`
-      `Yes`
+      * `Yes`
 
 **Troubleshooting**
 * Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
