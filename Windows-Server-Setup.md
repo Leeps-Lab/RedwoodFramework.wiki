@@ -1,29 +1,28 @@
 _Install directory is assumed to be_ `C:\www\redwood\`
 
 **1. Install Python**  
-   * Download Python 2.7.4 for Windows from http://www.python.org/download/
+   * Download Python 2.7.3 for Windows from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/python-2.7.3.msi or http://www.python.org/download/
    * Add `C:\Python27\` to Path environment variable
    * Add system environment variable: `PYTHONPATH=C:\www\redwood\`
 
 **2. Install Apache**
-   * Download `httpd-2.2.22-win32-x86-openssl-0.9.8t.msi` from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
+   * Download Apache 2.2 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/httpd-2.2.22-win32-x86-openssl-0.9.8t.msi or http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
    * Install with all defaults
 
 **3. Install mod_wsgi**
-   * Download mod_wsgi-win32-ap22py27-3.3.so from http://code.google.com/p/modwsgi/downloads/list
+   * Download mod_wsgi-win32-ap22py27-3.3.so from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/mod_wsgi-win32-ap22py27-3.3.so or http://code.google.com/p/modwsgi/downloads/list
    * Rename file to `mod_wsgi.so` and copy to `C:\Program Files\Apache Software Foundation\Apache2.2\modules`
    * Add the line: `LoadModule wsgi_module modules/mod_wsgi.so`
    to `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`
 
 **4. Install GoLang**
-   * Download and install go1.0.3.windows-386.msi from http://code.google.com/p/go/downloads/list
+   * Download and install go1.0.3 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/go1.1rc2.windows-386.msi or http://code.google.com/p/go/downloads/list
 
 **5. Install Redis**
-   * Download and install redis-2.4.6-setup-32-bit.exe from https://github.com/rgl/redis/downloads
+   * Download and install Redis 2.4.6 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/redis-2.4.6-setup-32-bit.exe or https://github.com/rgl/redis/downloads
 
 **6. Install Python-redis interface**
-   * Download andymccurdy-redis-py-2.7.4-7-g57f92d9.zip from http://kushal.fedorapeople.org/redispy/
-html/user/install.html
+   * Download Python-redis-2.7.4 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/andymccurdy-redis-py-2.7.4-7-g57f92d9.zip or http://kushal.fedorapeople.org/redispy/html/user/install.html
    * Unzip and navigate to folder in command prompt.
    * Run `> setup.py install`
 
