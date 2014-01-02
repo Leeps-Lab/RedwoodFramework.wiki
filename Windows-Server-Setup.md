@@ -1,4 +1,4 @@
-_Install direectory is assumed to be_ `C:\www\redwood\`
+_Install directory is assumed to be_ `C:\www\redwood\`
 
 1. Install Python  
    * Download Python 2.7.4 for Windows from http://www.python.org/download/
