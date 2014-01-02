@@ -74,13 +74,13 @@ With:
    * Start Redis service (service manager)
    * Run `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
    * In command prompt navigate to C:\www\redwood\ and run:
-   `>manage.py syncdb`
-   `yes`
-   `admin` (or any username you like)
-   `admin@localhost.com`
-   `password: ubcecon` (or any password you like)
-   `>manage.py collectstatic`
-   `Yes`
+   `>manage.py syncdb` providing the following inputs when prompted:
+      * `yes`
+      * username: `admin` (or any other username)
+      * email: `admin@localhost.com` (or any other email)
+      * `password: ubcecon` (or any other password)
+   * `>manage.py collectstatic`
+      `Yes`
 
 **Troubleshooting**
 * Cannot open “localhost/admin” and apache error.log shows something like “no module urls”
