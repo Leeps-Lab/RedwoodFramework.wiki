@@ -1,7 +1,9 @@
+_Install direectory is assumed to be_ `C:\www\redwood\`
+
 1. Install Python  
    * Download Python 2.7.4 for Windows from `http://www.python.org/download/`
    * Add `C:\Python27\` to Path environment variable
-   * Add system environment variable: PYTHONPATH=REDWOODHOME
+   * Add system environment variable: PYTHONPATH=C:\www\redwood\
 
 2. Install Apache
    * Download httpd-2.2.22-win32-x86-openssl-0.9.8t.msi from http://www.softpedia.com/dyn-postdownload.php?p=12027&t=3&i=1
@@ -26,40 +28,40 @@ html/user/install.html
    * Run `> setup.py install`
 
 7. Copy Source
-   * Copy source code to REDWOODHOME
-   * Create empty file log.txt in REDWOODHOME
+   * Copy source code to C:\www\redwood\
+   * Create empty file log.txt in C:\www\redwood\
    * In C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf, set DocumentRoot to
    C:\Users\User\Desktop\Projects\Redwood\www
    (Also replace path further down in httpd.conf that should always be the same as DocumentRoot)
 
 8. Apache Config
    * Download http://leeps.ucsc.edu/redwood-wiki/raw-attachment/wiki/ServerSetup/apache.tar.gz
-   * Unzip (with 7zip or something) to folder REDWOODHOME\apache\
+   * Unzip (with 7zip or something) to folder C:\www\redwood\apache\
    (Should contain 2 files: config.json and django.wsgi)
-   * Modify REDWOODHOME\apache\django.wsgi:
+   * Modify C:\www\redwood\apache\django.wsgi:
    replace `/var/www` with `C:\Users\User\Desktop\Projects\Redwood\www`
-   and `/var/www/redwood` with `REDWOODHOME`
-   * Modify REDWOODHOME \apache\config.json:
-   Replace `/var/www/redwood/redwood.db` with `REDWOODHOME/redwood.db`
-   and `/var/redwood/log.txt` with `REDWOODHOME/log.txt`
+   and `/var/www/redwood` with `C:\www\redwood\`
+   * Modify C:\www\redwood\apache\config.json:
+   Replace `/var/www/redwood/redwood.db` with `C:\www\redwood\redwood.db`
+   and `/var/redwood/log.txt` with `C:\www\redwood\log.txt`
 
 9. Install Router
-   * Create directory REDWOODHOME\go\src
+   * Create directory C:\www\redwood\go\src
    * Add folders:
      * redis-go containing redis.go from github.com/etherealmachine/redis-go
      * websocket containing source from
        http://code.google.com/p/go/source/browse/?repo=net#hg%2Fwebsocket
-     * expecon-router containing files copied from REDWOODHOME\expecon-router\
-       Make sure files in REDWOODHOME\expecon-router\ are latest STABLE version
+     * expecon-router containing files copied from C:\www\redwood\expecon-router\
+       Make sure files in C:\www\redwood\expecon-router\ are latest STABLE version
 
-   * Create system environment variable: GOPATH= REDWOODHOME\go\
-   * Modify REDWOODHOME\go\src\expecon-router\main.go:
+   * Create system environment variable: GOPATH=C:\www\redwood\go\
+   * Modify C:\www\redwood\go\src\expecon-router\main.go:
    replace `code.google.com/p/go.net/websocket` with `websocket`
    and `github.com/etherealmachine/redis-go` with `redis-go`
 
-   * In command prompt navigate to REDWOODHOME\go\src\expecon-router and run >go install
-   * Double click `REDWOODHOME\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
-   * Create shortcut to `REDWOODHOME\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
+   * In command prompt navigate to C:\www\redwood\go\src\expecon-router and run >go install
+   * Double click `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
+   * Create shortcut to `C:\www\redwood\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
 
 10. Apache Virtual Host
    * Overwrite contents of `C:\Program Files\Apache Software Foundation\Apache2.2\conf\extra\httpd-vhosts.conf`
@@ -67,8 +69,8 @@ With:
    `<VirtualHost *:80>
      ServerName redwood.example.com
      ServerAdmin admin@example.com
-     WSGIScriptAlias / REDWOODHOME/apache/django.wsgi
-     Alias /static REDWOODHOME/static
+     WSGIScriptAlias / C:/www/redwood/apache/django.wsgi
+     Alias /static C:/www/redwood/static
    </VirtualHost>`
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment line: `Include conf/extra/httpd-vhosts.conf`
 
@@ -81,7 +83,7 @@ With:
 12. Start
    * Restart Apache
    * Start Redis service (service manager)
-   * In command prompt navigate to REDWOODHOME and run:
+   * In command prompt navigate to C:\www\redwood\ and run:
    `>manage.py syncdb`
    `yes`
    `admin` (or any username you like)
