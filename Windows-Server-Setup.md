@@ -47,10 +47,6 @@ _For this guide, the install directory is assumed to be_ `C:\www\redwood\`
 
 **9. Install Router**
    * Create system environment variable: `GOPATH=C:\www\redwood\go\`
-   * Modify C:\www\redwood\go\src\expecon-router\main.go:
-   replace `code.google.com/p/go.net/websocket` with `websocket`
-   and `github.com/etherealmachine/redis-go` with `redis-go`
-
    * In command prompt navigate to C:\www\redwood\go\src\expecon-router and run `>go install`
    * Double click `C:\www\redwood\go\bin\expecon-router.exe` and add exception to Windows firewall if prompted.
    * Create shortcut to `C:\www\redwood\go\bin\expecon-router.exe` in `C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
