@@ -5,6 +5,6 @@ Welcome to the RedwoodFramework wiki!
 [[Ubuntu|Ubuntu Server Setup]]
 
 ## Create Experiments
-[[Quickstart|Quickstart]]  
+[[Getting Started|Getting Started]]  
 
 ## Redwood Architecture
