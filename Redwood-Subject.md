@@ -48,7 +48,7 @@ The subject object is a collection of data for all subjects and is indexed by su
 `accumulated_points {integer} The total points earned by the subject including previous periods`
 `data {object} All data for the subject. Organized as a collection (indexed by key) of arrays of values. Where the last value in the array is the most recent value.`
 
-The `subject` object also contains the following convenience methods:
+The `subject` object also contains the following convenience methods:  
 **get**
 ```
 @param {string} the event key
