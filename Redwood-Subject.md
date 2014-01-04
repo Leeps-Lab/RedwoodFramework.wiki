@@ -39,18 +39,20 @@ This method is used to trigger a custom event that can then be handled to perfor
 ```
 This method is used for a subject to handle a custom event and it will be called for all subjects except the subject that triggered the event.
 
-## Objects
 
-### subject
-The subject object is a collection of data for all subjects and is indexed by subjectID. Each item in the collection contains the following properties:
+
+## Properties
+
+### subjects
+This is an array of objects, one for each subject, that contains data for that subject. The array is sorted by subjectID but the array index is not necessarily the subjectID. Each object in the array contains the following properties:
 ```
 user_id {string} The subject id
 points {integer} The points earned by the subject this period
 accumulated_points {integer} The total points earned by the subject including previous periods
-data {object} All data for the subject. Organized as a collection (indexed by key) of arrays of values. Where the last value in the array is the most recent value.
+data {object} All experiment-specific data for the subject. Organized as a collection (indexed by event key) of arrays of values. Where the last value in each array is the most recent value for that key.
 ```
 
-The `subject` object also contains the following convenience methods:  
+Each object also contains the following convenience methods:  
 **get**
 ```
 @param {string} the event key
@@ -61,5 +63,23 @@ The `subject` object also contains the following convenience methods:
 ```
 @param {string} the event key
 @return {object} the second-most recent data value for the given key
+```
+
+### subject
+This object simply provides an easy way of accessing the subject objects in the subjects array described above. It is a collection of references to the subject objects indexed by subjectID.
+
+### user_id
+```
+{string} The subjectID
+```
+
+### points
+```
+{integer} Points earned this period
+```
+
+### accumulated_points
+```
+{integer} Total points earned including previous periods
 ```
 
