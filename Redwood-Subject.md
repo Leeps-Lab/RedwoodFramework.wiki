@@ -43,10 +43,12 @@ This method is used for a subject to handle a custom event and it will be called
 
 ### subject
 The subject object is a collection of data for all subjects and is indexed by subjectID. Each item in the collection contains the following properties:
-`user_id {string} The subject id`
-`points {integer} The points earned by the subject this period`
-`accumulated_points {integer} The total points earned by the subject including previous periods`
-`data {object} All data for the subject. Organized as a collection (indexed by key) of arrays of values. Where the last value in the array is the most recent value.`
+```
+user_id {string} The subject id
+points {integer} The points earned by the subject this period
+accumulated_points {integer} The total points earned by the subject including previous periods
+data {object} All data for the subject. Organized as a collection (indexed by key) of arrays of values. Where the last value in the array is the most recent value.
+```
 
 The `subject` object also contains the following convenience methods:  
 **get**
