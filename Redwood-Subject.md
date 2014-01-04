@@ -81,6 +81,19 @@ This method provides a means of triggering some functionality only when the subj
 ```
 This method should be called when, for instance, a timer has been stopped and it should not be restarted in the case of a page refresh. It will remove the function from the list of functions to call when the subject is back to real-time after a page refresh.
 
+### after_waiting_for_all
+```
+@param {function} the callback function
+```
+This method will cause the given function to be called once all other subjects have also reached this point in the experiment. It provides a convenient way to sync subjects in time.
+
+### after_waiting_for
+```
+@param {array} an array of userIDs to wait for
+@param {function} the callback function
+```
+This method is the same as `after_waiting_for_all` except that only the specified users will be waited for.
+
 
 
 ## Properties
