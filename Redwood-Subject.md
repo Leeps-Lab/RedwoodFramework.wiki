@@ -39,6 +39,48 @@ This method is used to trigger a custom event that can then be handled to perfor
 ```
 This method is used for a subject to handle a custom event and it will be called for all subjects except the subject that triggered the event.
 
+### set_points
+```
+@param {integer} The value for the points earned this period
+```
+
+### add_points
+```
+@param {integer} The amount of points to add to the current period points
+```
+
+### set
+```
+@param {string} the event key
+@param {object} the value for that key
+```
+This method does not trigger an event but is used to set data values for subjects. Values assigned using this `set` method will persist through subsequent periods.
+
+### next_period
+```
+@param {integer} (optional) the amount of time, in seconds, to delay before executing
+```
+This method causes the subject to advance to the next period in the experiment.
+
+### finish
+```
+@param {integer} (optional) the amount of time, in seconds, to delay before executing
+```
+This method causes the subject to skip to the end of the experiment (the period after the last defined period).
+
+### when_live
+```
+@param {string} A key to uniquely identify this request so that it can be cancelled if necessary
+@param {function} The function to call when the subject is in real-time
+```
+This method provides a means of triggering some functionality only when the subject is running in real-time (a page refresh has not occurred). In normal circumstances, this would be similar to putting the functionality in the on_load method. However, in cases where the page is refreshed and the experiment state is restored, certain functionality, such as intervals and timeouts, should only be restarted once state restoration is complete and the subject is back in real-time.
+
+### cancel
+```
+@param {string} The key to identify the when_live request to cancel
+```
+This method should be called when, for instance, a timer has been stopped and it should not be restarted in the case of a page refresh. It will remove the function from the list of functions to call when the subject is back to real-time after a page refresh.
+
 
 
 ## Properties
