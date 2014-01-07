@@ -4,7 +4,7 @@ Welcome to the RedwoodFramework wiki!
 [[Windows|Windows Server Setup]]  
 [[Ubuntu|Ubuntu Server Setup]]
 
-## Create Experiments
+## Create an Experiment
 [[Getting Started|Getting Started]]  
 
 ## Redwood Architecture
