@@ -5,7 +5,7 @@
 
 ### Modify an Experiment
 * Open the _Change Experiment_ page by clicking on the experiment in the _Select experiment to change_ page
-* The experiment can be modified manually by editing the code in the text boxes on the _Change Experiment_ page.
+* The experiment can be modified by editing the code in the text boxes on the _Change Experiment_ page. During experiment development, it is recommended to use a separate text editor and copy and paste the code into the required text boxes.
 * An existing experiment, such as one of the example experiments on the [project website](http://redwoodadmin.github.io/RedwoodFramework/), can be uploaded by clicking _Choose File_, selecting the .json file, and then clicking _Upload Experiment_.
 
 ### Run an Experiment
