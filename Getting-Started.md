@@ -6,7 +6,7 @@
 ### Modify an Experiment
 * Open the _Change Experiment_ page by clicking on the experiment in the _Select experiment to change_ page
 * The experiment can be modified manually by editing the code in the text boxes on the _Change Experiment_ page.
-* An existing experiment, such as one of the example experiments, can be uploaded by clicking _Choose File_, selecting an <example_experiment>.json file, and then clicking _Upload Experiment_.
+* An existing experiment, such as one of the example experiments on the [project website](http://redwoodadmin.github.io/RedwoodFramework/), can be uploaded by clicking _Choose File_, selecting an <example_experiment>.json file, and then clicking _Upload Experiment_.
 
 ### Run an Experiment
 * On the _Change Experiment_ page, scroll down to _Sessions_ and check that at least one session exists. If not, click _Add another Session_ and then click save or press ctrl+s. Note the session ID number.
