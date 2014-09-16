@@ -138,3 +138,173 @@ Redwood.filter("action", function() {
 });
 ```
 AngularJS provides a feature called 'filters'. A filter is simply a function that takes a value and returns a corresponding value. The power of filters is that they can be used directly from the view to achieve things like changing units of measure, localizing dates, etc. This particular filter just converts a number 1 or 2 into its corresponding label 'A' or 'B'.
+
+## HTML
+The 'view' for the experiment is defined in html and is described below.
+
+```
+{% load verbatim %}
+```
+This directive is for the Django application to load the verbatim plugin which is needed later.
+
+```
+<!DOCTYPE HTML>
+```
+This the HTML5 document header and should be included in all views.
+
+```
+<html ng-app="Redwood">
+```
+The ng-app attribute is used to bootstrap the AngularJS application and everything within this tag is then considered by Angular to be part of the 'Redwood' application. Angular then goes through the contents of this tag and processes all other Angular attributes.
+
+```
+<head>
+  <title>Start</title>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/lib/jquery/jquery.min.js"></script>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/lib/bootstrap/bootstrap-3.1.1.min.js"></script>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/lib/angular/angular-1.2.16.js"></script>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/redwoodCore.js"></script>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/redwoodHelpers.js"></script>
+  <script type="text/javascript" src="{{ STATIC_URL }}framework/js/redwoodSubject.js"></script>
+  <link type="text/css" rel="stylesheet" href="{{ STATIC_URL }}framework/css/bootstrap-3.1.1.min.css"></link>
+  <script type="text/javascript">
+    {{ js }}
+  </script>
+  <style type="text/css">
+    {{ css }}
+  </style>
+</head>
+```
+This is the html header block where all scripts and css should be included. The set of scripts included above are all required by the framework and should be included in all subject pages. Any additional scripts can be added here as well.
+
+The `{{ }}` delimiters in this context are processed by the Django application on the server and are replaced with their actual values where `STATIC_URL` is the path to the static folder in the redwood repository. `{{ js }}` and `{{ css }}` are replaced with the contents of the JavaScript and CSS that was saved for this page.
+
+```
+{% verbatim %}
+```
+This tells the Django application that all subsequent text should not be processed for `{{ }}` delimiters. This is important since AngularJS uses the exact same delimiters and will cause errors on the server if they are not ignored.
+
+```
+<body ng-controller="SubjectCtrl">
+```
+The `ng-controller` attribute tells Angular that the contents of this tag are controlled by the 'SubjectCtrl' controller allowing us to access the properties on that controller's $scope.
+
+```
+<div class="navbar navbar-fixed-top container">
+  <div class="navbar navbar-default" style="margin-bottom: 0;">
+    <div class="navbar-brand" href="#">Economics Experiment</div>
+    <ul class="nav navbar-nav">
+      <li class="active">
+        <a>User ID: <span>{{$root.user_id}}</span></a>
+      </li>
+    </ul>
+    <div class="navbar-right">
+      <div class="navbar-text">Period: <span>{{$root.period}}</span></div>
+      <div class="navbar-text">Round: <span>{{round}} / {{rounds}}</span></div>
+      <div class="navbar-text">Total Reward: <span>{{$root.totalPoints}}</span></div>
+    </div>
+  </div>
+</div>
+```
+This is the header bar for the experiment and displays a number of state variables from the controller. For instance `{{round}} / {{rounds}}` displays the current round out of the total number of rounds. The displayed round value is automatically updated when the controller changes the $scope.round property. All variables are assumed to be on $scope and can therefore be referenced directly without using `$scope.` . `$root.totalPoints` specifies that this property is not on $scope but is instead on $rootScope. In fact this specification is not necessary unless the property exists on both $scope and $rootScope. If not specified, Angular will actually resolve it regardless of which $scope it is on.
+
+```
+<div class="container">
+```
+The main container for the experiment content. `class="container"` specifies a bootstrap class for this element. Most classes in this view are bootstrap classes.
+
+```
+  <key-press key-code="38" callback="onSelection(1)"></key-press>
+  <key-press key-code="40" callback="onSelection(2)"></key-press>
+  <key-press key-code="13" callback="confirm()"></key-press>
+```
+Redwood defines a keypress a directive for easily including keyboard functionality in experiments. It can be used as shown above where `key-code` specifies which keyboard button to react to and `callback` specifies a function on the $scope to be called when that key is pressed.
+
+```
+  <div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-10">
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="row">
+            <div class="col-lg-12">
+              <table id="input-matrix" class="table table-bordered table-condensed">
+                <tr style="height:40px;">
+                  <td></td>
+                  <td ng-class="{'selected': prevPartnerAction == 1}">A</td>
+                  <td ng-class="{'selected': prevPartnerAction == 2}">B</td>
+```
+
+
+```
+                </tr>
+                <tr style="height:40px;">
+                  <td class="input-cell" ng-class="{'selected': selection == 1}">
+                    <span class="disabled" ng-hide="inputsEnabled">A</span>
+                    <a ng-click="onSelection(1)" ng-show="inputsEnabled" class="input-link" href>A</a>
+                  </td>
+                  <td ng-class="{'selected': prevPartnerAction == 1 || selection == 1, 'double-selected': prevPartnerAction == 1 && selection == 1}">
+                    <strong>{{matrix[0][0][0]}}</strong>, <span>{{matrix[0][0][1]}}</span>
+                  </td>
+                  <td ng-class="{'selected': prevPartnerAction == 2 || selection == 1, 'double-selected': prevPartnerAction == 2 && selection == 1}">
+                    <strong>{{matrix[0][1][0]}}</strong>, <span>{{matrix[0][1][1]}}</span>
+                  </td>
+                </tr>
+                <tr style="height:40px;">
+                  <td class="input-cell" ng-class="{'selected': selection == 2}">
+                    <span class="disabled" ng-hide="inputsEnabled">B</span>
+                    <a ng-click="onSelection(2)" ng-show="inputsEnabled" class="input-link" href>B</a>
+                  </td>
+                  <td ng-class="{'selected': prevPartnerAction == 1 || selection == 2, 'double-selected': prevPartnerAction == 1 && selection == 2}">
+                    <strong>{{matrix[1][0][0]}}</strong>, <span>{{matrix[1][0][1]}}</span>
+                  </td>
+                  <td ng-class="{'selected': prevPartnerAction == 2 || selection == 2, 'double-selected': prevPartnerAction == 2 && selection == 2}">
+                    <strong>{{matrix[1][1][0]}}</strong>, <span>{{matrix[1][1][1]}}</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <button ng-click="confirm()" ng-disabled="!inputsEnabled" class="btn btn-success">Ready</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2"></div>
+        <div class="col-lg-5" style="border-left: 1px solid #eee;">
+          <p>Previous Round:</p>
+          <table id="results-table" class="table table-bordered table-condensed">
+            <tr>
+              <th></th>
+              <th>Action</th>
+              <th>Reward</th>
+            </tr>
+            <tr style="font-weight:bold;">
+              <td>You</td>
+              <td>{{prevAction | action}}</td>
+              <td>{{reward}}</td>
+            </tr>
+            <tr>
+              <td>Counterpart</td>
+              <td>{{prevPartnerAction | action}}</td>
+              <td>{{partnerReward}}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <hr style="margin-top:20px;"/>
+    <div class="col-lg-12" id="footer">
+    </div>
+  </div>
+</div>
+
+</body>
+{% endverbatim %}
+</html>
+
+
+```
