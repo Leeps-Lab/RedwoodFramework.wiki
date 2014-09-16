@@ -1,0 +1,103 @@
+This walkthrough focuses on the main experiment page of the Discrete Matrix example and explains the Javascript and HTML code in detail.
+
+# JavaScript
+
+```Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", function($rootScope, $scope, rs) {
+```
+`Redwood` is the AngularJS application that is created by the redwood framework. The line above adds a controller to this application which will contain all the experiment code. AngularJS uses the Model-View-Controller (MVC) pattern where the controller is responsible for managing what is displayed in the view (defined by the html).
+
+The above controller definition tells Angular that it needs three things (called dependencies), `$rootScope`, `$scope`, and `RedwoodSubject`. $rootScope and $scope are built-in objects that angular provides, and these form the 'model' part of the MVC pattern. $scope is used to contain the current state of the experiment and its properties are directly accessible in the view. Redwood creates some properties on $rootScope which are also directly accessible in the view. `RedwoodSubject` is the redwood subject library which is in the form of an angular service. The full names of these dependencies are specified as string values, while the function parameters can be used to specify aliases for these services, such as `rs` for `RedwoodSubject` in this example.
+
+	rs.on_load(function() {
+		rs.config.pairs.forEach(function(pair, index) { //decide who is the first player and who is the second player
+			var userIndex = pair.indexOf(parseInt(rs.user_id));
+			if(userIndex > -1) {
+				$scope.pair_index = index;
+				$scope.user_index = userIndex;
+				$scope.partner_id = pair[($scope.user_index + 1) % 2].toString();
+			}
+		});
+
+		$scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
+
+		$scope.round = 0;
+
+		rs.synchronizationBarrier('on_load').then(function() {
+			rs.trigger("next_round");
+		});
+	});
+
+	$scope.onSelection = function(selection) {
+		if($scope.inputsEnabled) {
+			$scope.selection = selection;
+		}
+	};
+
+	$scope.confirm = function() {
+		if(!angular.isNullOrUndefined($scope.selection)) { //Check that user has selected an action
+			$scope.inputsEnabled = false;
+			rs.trigger("action", $scope.selection);
+		} else {
+			alert("Please select an action.");
+		}
+	};
+
+	rs.on("action", function(value) {
+		$scope.inputsEnabled = false;
+		$scope.selection = value;
+		$scope.action = value;
+		rs.synchronizationBarrier('round_' + $scope.round, [$scope.partner_id]).then(function() { //Call this function once the partner subject has reached this point
+			allocateRewards($scope.action, $scope.partnerAction);
+			rs.trigger("next_round");
+		});
+	});
+
+	rs.recv("action", function(sender, value) {
+		if(sender == $scope.partner_id) {
+			$scope.partnerAction = value;
+		}
+	});
+
+	rs.on("next_round", function() {
+		$scope.round++;
+		$scope.rounds = $.isArray(rs.config.rounds) ? rs.config.rounds[$scope.pair_index] : rs.config.rounds;
+
+		$scope.prevAction = $scope.action;
+		$scope.prevPartnerAction = $scope.partnerAction;
+
+		if($scope.round > $scope.rounds) {
+			rs.next_period(5);
+		} else {
+			$scope.inputsEnabled = true;
+		}
+	});
+
+	var allocateRewards = function(ai, aj){
+		$scope.reward = $scope.matrix[ai - 1][aj - 1][0];
+		rs.add_points($scope.reward);
+
+		$scope.partnerReward = $scope.matrix[ai - 1][aj - 1][1];
+	};
+
+	var transpose = function(matrix) { //transpose a 2x2 matrix
+		var transposed = [[[], []], [[], []]];
+		for(var i = 0; i < 4; i++){
+			var row = Math.floor(i/2);
+			var column = i % 2;
+			transposed[column][row] = [matrix[row][column][1], matrix[row][column][0]];
+		}
+		return transposed;
+	};
+
+}]);
+
+Redwood.filter("action", function() {
+	var actions = {
+		1: "A",
+		2: "B"
+	};
+	return function(value) {
+		return actions[value];
+	};
+});
+```
