@@ -9,17 +9,19 @@ Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", fun
 
 The above controller definition tells Angular that it needs three things (called dependencies), `$rootScope`, `$scope`, and `RedwoodSubject`. $rootScope and $scope are built-in objects that angular provides, and these form the 'model' part of the MVC pattern. $scope is used to contain the current state of the experiment and its properties are directly accessible in the view. Redwood creates some properties on $rootScope which are also directly accessible in the view. `RedwoodSubject` is the redwood subject library which is in the form of an angular service. The full names of these dependencies are specified as string values, while the function parameters can be used to specify aliases for these services, such as `rs` for `RedwoodSubject` in this example.
 
-	rs.on_load(function() {
-		rs.config.pairs.forEach(function(pair, index) { //decide who is the first player and who is the second player
-			var userIndex = pair.indexOf(parseInt(rs.user_id));
-			if(userIndex > -1) {
-				$scope.pair_index = index;
-				$scope.user_index = userIndex;
-				$scope.partner_id = pair[($scope.user_index + 1) % 2].toString();
-			}
-		});
+```
+rs.on_load(function() {
+  rs.config.pairs.forEach(function(pair, index) {
+    var userIndex = pair.indexOf(parseInt(rs.user_id));
+    if(userIndex > -1) {
+      $scope.pair_index = index;
+      $scope.user_index = userIndex;
+      $scope.partner_id = pair[($scope.user_index + 1) % 2].toString();
+    }
+  });
+```
 
-		$scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
+$scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
 
 		$scope.round = 0;
 
