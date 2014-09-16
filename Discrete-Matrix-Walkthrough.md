@@ -57,7 +57,7 @@ $scope.confirm = function() {
   }
 };
 ```
-The above blocks define two functions on $scope which are used by the view to capture user input. Note that the first function `onSelection` sets a $scope property without triggering a message. In this it is on purpose because we don't mind losing the current selection if the page refreshed. However, as soon as the user confirms their selection, we need to make sure that this isn't lost and so trigger a message "action". Another thing to notice is that we disable the inputs as soon as a selection is confirmed, so that we prevent the user from 
+The above blocks define two functions on $scope which are used by the view to capture user input. Note that the first function `onSelection` sets a $scope property without triggering a message. In this it is on purpose because we don't mind losing the current selection if the page refreshed. However, as soon as the user confirms their selection, we need to make sure that this isn't lost and so trigger a message "action". Another thing to notice is that we disable user input `$scope.inputsEnabled = false;` as soon as a selection is successfully confirmed, so that we prevent the possibility of a duplicate confirmation.
 
 ```
 rs.on("action", function(value) {
@@ -69,13 +69,21 @@ rs.on("action", function(value) {
     rs.trigger("next_round");
   });
 });
+```
+This is the handler for the 'action' message triggered in the previous block. For this experiment we only support a single submission so note that `$scope.inputsEnabled = false;` is repeated here to ensure that user input is disabled. This is important since `$scope.confirm` won't be called during a page recovery because it wasn't triggered by a message, it was triggered by the user.
 
+Also note the use of the round number in the synchronizationBarrier id to ensure that it is always unique.
+
+```
 rs.recv("action", function(sender, value) {
   if(sender == $scope.partner_id) {
     $scope.partnerAction = value;
   }
 });
+```
+`rs.on()` is used for messages that sent by the current user. To receive messages from other users, use `rs.recv` as above.
 
+```
 rs.on("next_round", function() {
   $scope.round++;
   $scope.rounds = $.isArray(rs.config.rounds) ? rs.config.rounds[$scope.pair_index] : rs.config.rounds;
