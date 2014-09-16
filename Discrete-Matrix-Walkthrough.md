@@ -35,7 +35,7 @@ All fields defined in the config.csv file are available via `rs.config`. The abo
   });
 });
 ```
-`rs.synchronizationBarrier` provides a means of waiting for other subjects to reach the same point before continuing. Each synchronization barrier requires a unique id, in this case 'on_load'. (If, for instance, a synchronization barrier is required for each round of a period, then include the round number in the id to ensure that each id is definitely unique within that period.) The `.then` function is used to provide the code that should be called once all subjects are at the same place. In this it triggers a message, "next_round".
+`rs.synchronizationBarrier` provides a means of waiting for other subjects to reach the same point before continuing. Each synchronization barrier requires a unique id, in this case 'on_load'. (If, for instance, a synchronization barrier is required for each round of a period, then include the round number in the id to ensure that each id is definitely unique within that period.) The `.then` function is used to provide the code that should be called once all subjects are at the same place. In this case it triggers a message, "next_round".
 
 Redwood uses a messaging architecture where all state changes should be conducted by first sending a message to the server and then only performing the required actions in response to that message. This allows the framework to recover the experiment in the case of a page refresh.
 
@@ -57,7 +57,7 @@ $scope.confirm = function() {
   }
 };
 ```
-The above blocks define two functions on $scope which are used by the view to capture user input. Note that the first function `onSelection` sets a $scope property without triggering a message. In this it is on purpose because we don't mind losing the current selection if the page refreshed. However, as soon as the user confirms their selection, we need to make sure that this isn't lost and so trigger a message "action". Another thing to notice is that we disable user input `$scope.inputsEnabled = false;` as soon as a selection is successfully confirmed, so that we prevent the possibility of a duplicate confirmation.
+The above blocks define two functions on $scope which are used by the view to capture user input. Note that the first function `onSelection` sets a $scope property without triggering a message. In this case it is on purpose because we don't mind losing the current selection if the page refreshed. However, as soon as the user confirms their selection, we need to make sure that this isn't lost and so trigger a message "action". Another thing to notice is that we disable user input `$scope.inputsEnabled = false;` as soon as a selection is successfully confirmed, so that we prevent the possibility of a duplicate confirmation.
 
 ```
 rs.on("action", function(value) {
