@@ -11,6 +11,10 @@ The above controller definition tells Angular that it needs three things (called
 
 ```
 rs.on_load(function() {
+```
+The `on_load` function provides an entry point to the experiment. The given function is the first function to be called once the framework has loaded the current period.
+
+```
   rs.config.pairs.forEach(function(pair, index) {
     var userIndex = pair.indexOf(parseInt(rs.user_id));
     if(userIndex > -1) {
@@ -19,88 +23,98 @@ rs.on_load(function() {
       $scope.partner_id = pair[($scope.user_index + 1) % 2].toString();
     }
   });
+
+  $scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
+  $scope.round = 0;
 ```
+All fields defined in the config.csv file are available via `rs.config`. The above code goes through the array of pairs to find the position of the current subject. It then sets three properties on the $scope for use in subsequent functions of the experiment.
 
-$scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
+```
+  rs.synchronizationBarrier('on_load').then(function() {
+    rs.trigger("next_round");
+  });
+});
+```
+`rs.synchronizationBarrier` provides a means of waiting for other subjects to reach the same point before continuing. Each synchronization barrier requires a unique id, in this case 'on_load'. (If, for instance, a synchronization barrier is required for each round of a period, then include the round number in the id to ensure that each id is definitely unique within that period.) The `.then` function is used to provide the code that should be called once all subjects are at the same place. In this it triggers a message, "next_round".
 
-		$scope.round = 0;
+Redwood uses a messaging architecture where all state changes should be conducted by first sending a message to the server and then only performing the required actions in response to that message. This allows the framework to recover the experiment in the case of a page refresh.
 
-		rs.synchronizationBarrier('on_load').then(function() {
-			rs.trigger("next_round");
-		});
-	});
+`rs.trigger` is used to send a message to the server which can then be responded to using `rs.on()` as we will see later. 
 
-	$scope.onSelection = function(selection) {
-		if($scope.inputsEnabled) {
-			$scope.selection = selection;
-		}
-	};
+```
+$scope.onSelection = function(selection) {
+  if($scope.inputsEnabled) {
+    $scope.selection = selection;
+  }
+};
 
-	$scope.confirm = function() {
-		if(!angular.isNullOrUndefined($scope.selection)) { //Check that user has selected an action
-			$scope.inputsEnabled = false;
-			rs.trigger("action", $scope.selection);
-		} else {
-			alert("Please select an action.");
-		}
-	};
+$scope.confirm = function() {
+  if(!angular.isNullOrUndefined($scope.selection)) {
+    $scope.inputsEnabled = false;
+    rs.trigger("action", $scope.selection);
+  } else {
+    alert("Please select an action.");
+  }
+};
 
-	rs.on("action", function(value) {
-		$scope.inputsEnabled = false;
-		$scope.selection = value;
-		$scope.action = value;
-		rs.synchronizationBarrier('round_' + $scope.round, [$scope.partner_id]).then(function() { //Call this function once the partner subject has reached this point
-			allocateRewards($scope.action, $scope.partnerAction);
-			rs.trigger("next_round");
-		});
-	});
+rs.on("action", function(value) {
+  $scope.inputsEnabled = false;
+  $scope.selection = value;
+  $scope.action = value;
+  rs.synchronizationBarrier('round_' + $scope.round, [$scope.partner_id]).then(function() {
+    allocateRewards($scope.action, $scope.partnerAction);
+    rs.trigger("next_round");
+  });
+});
 
-	rs.recv("action", function(sender, value) {
-		if(sender == $scope.partner_id) {
-			$scope.partnerAction = value;
-		}
-	});
+rs.recv("action", function(sender, value) {
+  if(sender == $scope.partner_id) {
+    $scope.partnerAction = value;
+  }
+});
 
-	rs.on("next_round", function() {
-		$scope.round++;
-		$scope.rounds = $.isArray(rs.config.rounds) ? rs.config.rounds[$scope.pair_index] : rs.config.rounds;
+rs.on("next_round", function() {
+  $scope.round++;
+  $scope.rounds = $.isArray(rs.config.rounds) ? rs.config.rounds[$scope.pair_index] : rs.config.rounds;
 
-		$scope.prevAction = $scope.action;
-		$scope.prevPartnerAction = $scope.partnerAction;
+  $scope.prevAction = $scope.action;
+  $scope.prevPartnerAction = $scope.partnerAction;
 
-		if($scope.round > $scope.rounds) {
-			rs.next_period(5);
-		} else {
-			$scope.inputsEnabled = true;
-		}
-	});
+  if($scope.round > $scope.rounds) {
+    rs.next_period(5);
+  } else {
+    $scope.inputsEnabled = true;
+  }
+});
 
-	var allocateRewards = function(ai, aj){
-		$scope.reward = $scope.matrix[ai - 1][aj - 1][0];
-		rs.add_points($scope.reward);
+var allocateRewards = function(ai, aj){
+  $scope.reward = $scope.matrix[ai - 1][aj - 1][0];
+  rs.add_points($scope.reward);
 
-		$scope.partnerReward = $scope.matrix[ai - 1][aj - 1][1];
-	};
+  $scope.partnerReward = $scope.matrix[ai - 1][aj - 1][1];
+};
 
-	var transpose = function(matrix) { //transpose a 2x2 matrix
-		var transposed = [[[], []], [[], []]];
-		for(var i = 0; i < 4; i++){
-			var row = Math.floor(i/2);
-			var column = i % 2;
-			transposed[column][row] = [matrix[row][column][1], matrix[row][column][0]];
-		}
-		return transposed;
-	};
+var transpose = function(matrix) { //transpose a 2x2 matrix
+  var transposed = [[[], []], [[], []]];
+  for(var i = 0; i < 4; i++){
+    var row = Math.floor(i/2);
+    var column = i % 2;
+    transposed[column][row] = [matrix[row][column][1], matrix[row][column][0]];
+  }
+  return transposed;
+};
 
 }]);
+```
 
+```
 Redwood.filter("action", function() {
-	var actions = {
-		1: "A",
-		2: "B"
-	};
-	return function(value) {
-		return actions[value];
-	};
+  var actions = {
+    1: "A",
+    2: "B"
+  };
+  return function(value) {
+    return actions[value];
+  };
 });
 ```
