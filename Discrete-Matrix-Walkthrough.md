@@ -56,7 +56,10 @@ $scope.confirm = function() {
     alert("Please select an action.");
   }
 };
+```
+The above blocks define two functions on $scope which are used by the view to capture user input. Note that the first function `onSelection` sets a $scope property without triggering a message. In this it is on purpose because we don't mind losing the current selection if the page refreshed. However, as soon as the user confirms their selection, we need to make sure that this isn't lost and so trigger a message "action". Another thing to notice is that we disable the inputs as soon as a selection is confirmed, so that we prevent the user from 
 
+```
 rs.on("action", function(value) {
   $scope.inputsEnabled = false;
   $scope.selection = value;
