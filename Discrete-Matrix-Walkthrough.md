@@ -27,7 +27,9 @@ The `on_load` function provides an entry point to the experiment. The given func
   $scope.matrix = $scope.user_index === 0 ? rs.config.matrix : transpose(rs.config.matrix);
   $scope.round = 0;
 ```
-All fields defined in the config.csv file are available via `rs.config`. The above code goes through the array of pairs to find the position of the current subject. It then sets three properties on the $scope for use in subsequent functions of the experiment.
+All fields defined in the config.csv file are available via `rs.config`. The above code goes through the array of pairs to find the position of the current subject. It then sets a number of properties on the $scope object for use in the view and subsequent functions.
+
+As will be shown later, any $scope property (such as `$scope.round`) can be referenced in the view html and whenever its value is changed, AngularJS will automatically update the displayed value in the view.
 
 ```
   rs.synchronizationBarrier('on_load').then(function() {
@@ -81,7 +83,7 @@ rs.recv("action", function(sender, value) {
   }
 });
 ```
-`rs.on()` is used for messages that sent by the current user. To receive messages from other users, use `rs.recv` as above.
+`rs.on()` is used for messages that sent by the current user. To receive messages from other users, use `rs.recv` as above. This block sets `$scope.partnerAction` which will then be updated in the view by Angular.
 
 ```
 rs.on("next_round", function() {
@@ -97,14 +99,20 @@ rs.on("next_round", function() {
     $scope.inputsEnabled = true;
   }
 });
+```
+The block above handles the 'next_round' message by checking how many rounds are specified in the config and then either advancing to the next round or period. `rs.next_period` is used to advance the current subject to the next period. The subject will then wait at the beginning of the next period for all subjects to advance to that period. `rs.next_period` also accepts a delay parameter which delays advancing the period by a number of seconds, in this case 5.
 
-var allocateRewards = function(ai, aj){
+```
+var allocateRewards = function(ai, aj) {
   $scope.reward = $scope.matrix[ai - 1][aj - 1][0];
   rs.add_points($scope.reward);
 
   $scope.partnerReward = $scope.matrix[ai - 1][aj - 1][1];
 };
+```
+This function allocates points to the subject according to the rewards matrix in the config file. `rs.add_points` is used to allocate points to the current subject.
 
+```
 var transpose = function(matrix) { //transpose a 2x2 matrix
   var transposed = [[[], []], [[], []]];
   for(var i = 0; i < 4; i++){
@@ -114,9 +122,9 @@ var transpose = function(matrix) { //transpose a 2x2 matrix
   }
   return transposed;
 };
-
 }]);
 ```
+This last function is simply a helper function to transpose a rewards matrix so that each opposing subject has an inverse matrix.
 
 ```
 Redwood.filter("action", function() {
@@ -129,3 +137,4 @@ Redwood.filter("action", function() {
   };
 });
 ```
+AngularJS provides a feature called 'filters'. A filter is simply a function that takes a value and returns a corresponding value. The power of filters is that they can be used directly from the view to achieve things like changing units of measure, localizing dates, etc. This particular filter just converts a number 1 or 2 into its corresponding label 'A' or 'B'.
