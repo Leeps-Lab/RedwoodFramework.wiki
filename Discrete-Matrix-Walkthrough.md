@@ -1,8 +1,9 @@
 This walkthrough focuses on the main experiment page of the Discrete Matrix example and explains the Javascript and HTML code in detail.
 
-# JavaScript
+## JavaScript
 
-```Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", function($rootScope, $scope, rs) {
+```
+Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", function($rootScope, $scope, rs) {
 ```
 `Redwood` is the AngularJS application that is created by the redwood framework. The line above adds a controller to this application which will contain all the experiment code. AngularJS uses the Model-View-Controller (MVC) pattern where the controller is responsible for managing what is displayed in the view (defined by the html).
 
