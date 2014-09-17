@@ -17,22 +17,28 @@ URL to subject pages: http://_\<server-name\>_/session/_\<session-id\>_/subject/
 This is a standalone application that transfers messages between clients during a running experiment.
 During a running experiment, the client browsers (admin and subjects) load the experiment pages which then communicate via the router by sending messages over web socket connections.
 
-# Example Experiments
-The easiest way to create an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, click on 'experiments' and then follow the procedure for uploading an experiment:  
+# Developing an Experiment
+
+To add a new experiment, go to the admin portal and click on 'experiments'. Then follow the steps below:  
 
 1. Click 'Add experiment' in the top right  
 2. Select an 'experimenter' and a name for the experiment.  
 3. Save the experiment by pressing ctrl+S  
-4. Click 'choose file' from the row of buttons at the top the page. Select the .json file and click 'Upload Experiment'.  
+
+This will create a blank experiment. It can be edited using the text areas provided, otherwise an existing experiment, such as one of the example experiments on the website, can be uploaded.
+
+## Example Experiments
+The easiest way to build an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, open an existing experiment and click 'choose file' from the row of buttons at the top the page. Select the .json file and click 'Upload Experiment'.
 
 You can now add a session to the experiment so that it can be run. At the bottom of the page click 'add session' and then save. This will result in a 'open session in browser' link being displayed. Clicking this link should open the experiment admin page. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer.
 
-# Developing an Experiment
-
 ## Environment
+
 The Django application provides editing boxes where experiment code can be edited directly. This is manageable for small simple experiments however it is inefficient and error-prone when developing anything slightly more complicated. There two alternatives to this.
+
 ### Copy paste
 A more user-friendly text editor can be used to develop javascript and html and then copy and paste the code into the text boxes on the experiment Django page. This is still fairly inefficient, however.
+
 ### Direct server access
 If direct access to editing server files is available, the experiment can be changed to include files directly from the server during development. Editing and saving the files in an IDE/text editor, will then update the experiment without the need for copy paste.
 
