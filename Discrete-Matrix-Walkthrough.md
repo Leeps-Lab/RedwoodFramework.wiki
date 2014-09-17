@@ -206,7 +206,7 @@ The `ng-controller` attribute tells Angular that the contents of this tag are co
   </div>
 </div>
 ```
-This is the header bar for the experiment and displays a number of state variables from the controller. For instance `{{round}} / {{rounds}}` displays the current round out of the total number of rounds. The displayed round value is automatically updated when the controller changes the $scope.round property. All variables are assumed to be on $scope and can therefore be referenced directly without using `$scope.` . `$root.totalPoints` specifies that this property is not on $scope but is instead on $rootScope. In fact this specification is not necessary unless the property exists on both $scope and $rootScope. If not specified, Angular will actually resolve it regardless of which $scope it is on.
+This is the header bar for the experiment and displays a number of state variables from the controller. Any property on the $scope can be displayed in the view using the syntax `{{propertyName}}`. All variables are assumed to be on $scope and can therefore be referenced directly without prefixing with `$scope.` For instance `{{round}} / {{rounds}}` displays the current round out of the total number of rounds. The values will be automatically updated when the controller changes the $scope.round property. `$root.totalPoints` specifies that this property is not on $scope but is instead on $rootScope. In fact this specification is not necessary unless the property exists on both $scope and $rootScope. If not specified, Angular will actually resolve it regardless of which $scope it is on.
 
 ```
 <div class="container">
@@ -234,7 +234,7 @@ Redwood defines a keypress a directive for easily including keyboard functionali
                   <td ng-class="{'selected': prevPartnerAction == 1}">A</td>
                   <td ng-class="{'selected': prevPartnerAction == 2}">B</td>
 ```
-The above two elements are the table cells to display the opponent's action. They need to be highlighted blue according to the selected action and for this we can use the `ng-class` attribute. The first cell will be given the class 'selected' is the opponent's action is 1 (A), while the second cell will be given the 'selected' class if the opponent's action is 2 (B). The actual styling for the selected class (the blue background) is defined in the CSS for this page as will be shown later.
+The above two elements are the table cells to display the opponent's action. They need to be highlighted blue according to the selected action and for this we can use the `ng-class` attribute. The first cell will be given the class 'selected' is the opponent's action is 1 (A), while the second cell will be given the 'selected' class if the opponent's action is 2 (B). The actual styling for the selected class (the blue background) is defined in the CSS for this page.
 
 ```
                 </tr>
@@ -328,6 +328,3 @@ This is just to close the `verbatim` block that we defined for Django.
 ```
 </html>
 ```
-
-## CSS
-
