@@ -56,16 +56,6 @@ State changes: in order to keep an experiment from breaking on page refreshes, a
 
 Double-input: It is often necessary to prevent the user from submitting an input twice, before the first one has been processed. A general pattern to prevent this could be: disable the input when the user clicks on it (before sending the message), and then enable it again after processing the message.
 
-# Create a New Experiment
-* In Google Chrome, navigate to http://localhost/admin/expecon/experiment/ to open the _Select experiment to change_ page and click _Add experiment_
-* Select and experimenter (usually this will be _admin_) and enter a name for the experiment.
-* Click save at the bottom right of the page.
-
-# Modify an Experiment
-* Open the _Change Experiment_ page by clicking on the experiment in the _Select experiment to change_ page
-* The experiment can be modified by editing the code in the text boxes on the _Change Experiment_ page. During experiment development, it is recommended to use a separate text editor and copy and paste the code into the required text boxes.
-* An existing experiment, such as one of the example experiments on the [project website](http://redwoodadmin.github.io/RedwoodFramework/), can be uploaded by clicking _Choose File_, selecting the .json file, and then clicking _Upload Experiment_.
-
 # Run an Experiment
 * On the _Change Experiment_ page, scroll down to _Sessions_ and check that at least one session exists. If not, click _Add another Session_ and then click save or press ctrl+s. Note the session ID number.
 * Click _View on site_ to open the admin page for this experiment.
