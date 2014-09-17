@@ -18,3 +18,5 @@
   * subjectId: a different number for each subject (usually starting at 1 and increasing incrementally)
 * On the admin page, click _Start Session_
 
+### Next Steps
+[[Example Walk-through|Discrete Matrix Walkthrough]]
