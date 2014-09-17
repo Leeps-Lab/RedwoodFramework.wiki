@@ -1,4 +1,4 @@
-This walkthrough focuses on the main experiment page of the Discrete Matrix example and explains the Javascript and HTML code in detail.
+This walkthrough focuses on the main experiment page of the Discrete Matrix example and explains the Javascript and HTML code in detail. The experiment can be downloaded by clicking the 'Discrete Matrix' link on [[this page|http://redwoodadmin.github.io/RedwoodFramework/]].
 
 ## JavaScript
 
