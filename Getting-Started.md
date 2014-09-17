@@ -33,7 +33,8 @@ This will create a blank experiment. It can be edited using the text areas provi
 The easiest way to build an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, open an existing experiment and click 'choose file' from the row of buttons at the top the page. Select the .json file and click 'Upload Experiment'.
 
 ## Run the experiment
-You can now add a session to the experiment so that it can be run. At the bottom of the page click 'add session' and then save. This will result in a 'open session in browser' link being displayed. Clicking this link should open the experiment admin page. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer.
+You can now add a session to the experiment so that it can be run. At the bottom of the page click 'Add another session' and then save (ctrl+s). This will result in a 'View on site' link being displayed. Clicking this link should open the experiment admin page. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
+
 
 ## Development Environment
 
@@ -58,16 +59,6 @@ the only timeout function that should be called from an experiment is rs.timeout
 State changes: in order to keep an experiment from breaking on page refreshes, all user input should be handled using redwood messages. So, when the user clicks a button for instance, no state change should take place immediately. Instead, a message should be sent using rs.trigger or rs.send, and then only when that message is received should any state change take place.
 
 Double-input: It is often necessary to prevent the user from submitting an input twice, before the first one has been processed. A general pattern to prevent this could be: disable the input when the user clicks on it (before sending the message), and then enable it again after processing the message.
-
-# Run an Experiment
-* On the _Change Experiment_ page, scroll down to _Sessions_ and check that at least one session exists. If not, click _Add another Session_ and then click save or press ctrl+s. Note the session ID number.
-* Click _View on site_ to open the admin page for this experiment.
-* Select a configuration file to use for the experiment. Configuration files are specific to each experiment and and example configuration file is provided with each example experiment.
-* Click _Reset Session_
-* From different browser tabs/windows or from different client machines, navigate to http://localhost/session/<sessionId>/subject/<subjectId> to open each of the subject pages.
-  * sessionId: the session ID number displayed under _Sessions_ on the _Change Experiment_ page.
-  * subjectId: a different number for each subject (usually starting at 1 and increasing incrementally)
-* On the admin page, click _Start Session_
 
 # Next Steps
 [[Example Walk-through|Discrete Matrix Walkthrough]]
