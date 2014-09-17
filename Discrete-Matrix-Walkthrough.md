@@ -234,7 +234,7 @@ Redwood defines a keypress a directive for easily including keyboard functionali
                   <td ng-class="{'selected': prevPartnerAction == 1}">A</td>
                   <td ng-class="{'selected': prevPartnerAction == 2}">B</td>
 ```
-
+The above two elements are the table cells to display the opponent's action. They need to be highlighted blue according to the selected action and for this we can use the `ng-class` attribute. The first cell will be given the class 'selected' is the opponent's action is 1 (A), while the second cell will be given the 'selected' class if the opponent's action is 2 (B). The actual styling for the selected class (the blue background) is defined in the CSS for this page as will be shown later.
 
 ```
                 </tr>
@@ -243,7 +243,17 @@ Redwood defines a keypress a directive for easily including keyboard functionali
                     <span class="disabled" ng-hide="inputsEnabled">A</span>
                     <a ng-click="onSelection(1)" ng-show="inputsEnabled" class="input-link" href>A</a>
                   </td>
+```
+The `<td>` element above is for the user to enter their selection. `ng-click` can be used to call a function on the scope in response to a click event on the element. In this case we call `onSelection` with an argument of 1 to indicate that selection 'A' has been clicked.
+
+However, we only want them to be able to change their selection if inputs are enabled. `ng-show` and `ng-hide` can be used to show and hide elements based on a true/false expression (consisting of properties on the $scope). In this case all we use is `inputsEnabled` to decide whether to show a clickable link or just to show a grayed out `<span>`.
+
+```
                   <td ng-class="{'selected': prevPartnerAction == 1 || selection == 1, 'double-selected': prevPartnerAction == 1 && selection == 1}">
+```
+Multiple classes can be applied using `ng-class` as seen above. In this case we apply the 'double-selected' class to darken the shading if the user actions intersect on this cell.
+
+```
                     <strong>{{matrix[0][0][0]}}</strong>, <span>{{matrix[0][0][1]}}</span>
                   </td>
                   <td ng-class="{'selected': prevPartnerAction == 2 || selection == 1, 'double-selected': prevPartnerAction == 2 && selection == 1}">
@@ -268,6 +278,10 @@ Redwood defines a keypress a directive for easily including keyboard functionali
           <div class="row">
             <div class="col-lg-12">
               <button ng-click="confirm()" ng-disabled="!inputsEnabled" class="btn btn-success">Ready</button>
+```
+`ng-disabled` works similarly to `ng-hide` except that the element is disabled instead of being hidden. HTML only allows certain elements to be disabled, such as buttons and inputs (text-boxes, etc.).
+
+```
             </div>
           </div>
         </div>
@@ -283,6 +297,10 @@ Redwood defines a keypress a directive for easily including keyboard functionali
             <tr style="font-weight:bold;">
               <td>You</td>
               <td>{{prevAction | action}}</td>
+```
+The pipe operator '|', is used to apply an Angular filter. We added the 'action' filter previously in the JavaScript code and we now use it to Display 'A' or 'B' to the user instead of '1' or '2'.
+
+```
               <td>{{reward}}</td>
             </tr>
             <tr>
@@ -304,7 +322,12 @@ Redwood defines a keypress a directive for easily including keyboard functionali
 
 </body>
 {% endverbatim %}
-</html>
-
+```
+This is just to close the `verbatim` block that we defined for Django.
 
 ```
+</html>
+```
+
+## CSS
+
