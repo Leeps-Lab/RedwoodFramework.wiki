@@ -18,7 +18,7 @@ This is a standalone application that transfers messages between clients during 
 During a running experiment, the client browsers (admin and subjects) load the experiment pages which then communicate via the router by sending messages over web socket connections.
 
 # Example Experiments
-The easiest way to create an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. The procedure for uploading is as follows:  
+The easiest way to create an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, click on 'experiments' and then follow the procedure for uploading an experiment:  
 
 1. Add a new experiment  
 2. Select an “experimenter” and a name for the experiment.  
