@@ -1,5 +1,5 @@
 # Installation
-First, redwood needs to be installed on a server. The server can be either a physical machine or a virtual machine. Redwood has been developed and tested on Windows 7 and Ubuntu Linux although other flavors of Windows and Linux should also work with a possibly modified setup procedure. The installation instructions can be found here for both operating systems <Link to Setup Instructions>.
+First, redwood needs to be installed on a server. The server can be either a physical machine or a virtual machine. Redwood has been developed and tested on Windows 7 and Ubuntu Linux although other flavors of Windows and Linux should also work with a possibly modified setup procedure. The installation instructions can be found at these links for [[Windows|Windows Server Setup]] and [[Ubuntu|Ubuntu Server Setup]].
 
 # Framework Structure
 Redwood consists of three main components:
