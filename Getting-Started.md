@@ -32,7 +32,7 @@ The easiest way to build an experiment is to start with one of the example exper
 
 You can now add a session to the experiment so that it can be run. At the bottom of the page click 'add session' and then save. This will result in a 'open session in browser' link being displayed. Clicking this link should open the experiment admin page. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer.
 
-## Environment
+## Development Environment
 
 The Django application provides editing boxes where experiment code can be edited directly. This is manageable for small simple experiments however it is inefficient and error-prone when developing anything slightly more complicated. There two alternatives to this.
 
