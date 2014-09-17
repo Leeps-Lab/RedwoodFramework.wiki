@@ -20,10 +20,10 @@ During a running experiment, the client browsers (admin and subjects) load the e
 # Example Experiments
 The easiest way to create an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, click on 'experiments' and then follow the procedure for uploading an experiment:  
 
-1. Add a new experiment  
-2. Select an “experimenter” and a name for the experiment.  
+1. Click 'Add experiment' in the top right  
+2. Select an 'experimenter' and a name for the experiment.  
 3. Save the experiment by pressing ctrl+S  
-4. Click “choose file” and select the .json file, click upload  
+4. Click 'choose file' from the row of buttons at the top the page. Select the .json file and click 'Upload Experiment'.  
 
 You can now add a session to the experiment so that it can be run. At the bottom of the page click 'add session' and then save. This will result in a 'open session in browser' link being displayed. Clicking this link should open the experiment admin page. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer.
 
