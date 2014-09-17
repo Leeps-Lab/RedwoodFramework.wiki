@@ -35,7 +35,8 @@ The Redwood JavaScript framework is based on AngularJS which is well suited to t
 
 The first function in your experiment that will be called by the framework is that passed to rs.on_load. This is where experiment initialization should take place. At this point the page has loaded and all required variables are available such as rs.config, rs.subjects, etc.
 
-## Gotchas
+## Gotchas 
+
 # Timeouts: the only timeout function that should be called from an experiment is rs.timeout. Calling either the native JavaScript timeout or the angular $timeout functions will potentially cause issues especially if a subject page is refreshed as these timeouts cannot be controlled by the redwood framework.
 # User input:
 State changes: in order to keep an experiment from breaking on page refreshes, all user input should be handled using redwood messages. So, when the user clicks a button for instance, no state change should take place immediately. Instead, a message should be sent using rs.trigger or rs.send, and then only when that message is received should any state change take place.
