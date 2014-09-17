@@ -3,13 +3,15 @@ First, redwood needs to be installed on a server. The server can be either a phy
 
 # Framework Structure
 Redwood consists of three main components:
-1.	Django web application
+1. Django web application
 This is where experiments can be created and edited.
 URL: <URL to django admin pages>
-2.	Experiment pages
+
+2. Experiment pages
 These are the pages that are created for a particular experiment, including the admin and subject pages.
 URL: <URL to admin page>, <URL to subject page>
-3.	Router
+
+3. Router
 This is a standalone application that transfers messages between experiment  during a running experiment.
 During a running experiment, the client browsers (admin and subjects) load the experiment pages which then communicate via the router by sending messages over web socket connections.
 
