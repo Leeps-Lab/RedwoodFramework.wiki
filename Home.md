@@ -6,7 +6,7 @@ Welcome to the RedwoodFramework wiki!
 
 ## Experiment Development
 [[Getting Started|Getting Started]]  
-[[Discrete Matrix Walkthrough|Example Walk-through]]  
+[[Example Walk-through|Discrete Matrix Walkthrough]]  
 [[Redwood Subject|Redwood Subject]]  
 [[Key Concepts|Key Concepts]]  
 
