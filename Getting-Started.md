@@ -38,7 +38,7 @@ NOTE: At this stage the upload process only works on an existing, saved experime
 ## Run the experiment
 You can now add a session to the experiment so that it can be run. At the bottom of the page click 'Add another session' and then save (ctrl+s). This will result in a 'View on site' link being displayed. Clicking this link should open the experiment admin page. The admin page is where the experimenter controls the experiment. The page provides buttons to start, pause, and reset the experiment and a table showing all connected subjects. It also allows a configuration file to be uploaded.
 
-All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url `http://myserver.university.edu/session/<session-id>/subject/<subject-id>` where subject_id is any positive integer. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
+All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url `http://myserver.university.edu/session/<session-id>/subject/<subject-id>` where `<subject_id>` should be replaced with any positive integer unique to each subject. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
 
 
 ## Development Environment
