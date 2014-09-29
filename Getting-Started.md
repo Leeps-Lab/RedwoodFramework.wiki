@@ -12,7 +12,7 @@ URL to admin portal: http://myserver.university.edu/admin/
 
 2. Experiment pages  
 These are the pages that are created for a particular experiment, including the admin and subject pages.  
-URL to admin page: http://myserver.university.edu/session/_session-id_/admin  
+URL to admin page: myserver.university.edu/session/_session-id_/admin  
 URL to subject pages: http://myserver.university.edu/session/_\<session-id\>_/subject/_\<subject-id\>_
 
 3. Router  
