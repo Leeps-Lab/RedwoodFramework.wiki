@@ -1,17 +1,19 @@
 # Installation
 First, redwood needs to be installed on a server. The server can be either a physical machine or a virtual machine. Redwood has been developed and tested on Windows 7 and Ubuntu Linux although other flavors of Windows and Linux should also work with a possibly modified setup procedure. The installation instructions can be found at these links for [[Windows|Windows Server Setup]] and [[Ubuntu|Ubuntu Server Setup]].
 
+For the remainder of this guide we will assume that redwood has been installed on a server named _myserver.university.edu_
+
 # Framework Structure
 Redwood consists of three main components: 
 
 1. Django web application  
 All pages are served by a Django web application. The admin portal of this application is where experiments can be created and edited.  
-URL to admin portal: http://_\<server-name\>_/admin/
+URL to admin portal: http://myserver.university.edu/admin/
 
 2. Experiment pages  
 These are the pages that are created for a particular experiment, including the admin and subject pages.  
-URL to admin page: http://_\<server-name\>_/session/_\<session-id\>_/admin  
-URL to subject pages: http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_
+URL to admin page: http://myserver.university.edu/session/_\<session-id\>_/admin  
+URL to subject pages: http://myserver.university.edu/session/_\<session-id\>_/subject/_\<subject-id\>_
 
 3. Router  
 This is a standalone application that transfers messages between clients during a running experiment.
@@ -36,7 +38,7 @@ NOTE: At this stage the upload process only works on an existing, saved experime
 ## Run the experiment
 You can now add a session to the experiment so that it can be run. At the bottom of the page click 'Add another session' and then save (ctrl+s). This will result in a 'View on site' link being displayed. Clicking this link should open the experiment admin page. The admin page is where the experimenter controls the experiment. The page provides buttons to start, pause, and reset the experiment and a table showing all connected subjects. It also allows a configuration file to be uploaded.
 
-All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://_\<server-name\>_/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
+All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url http://myserver.university.edu/session/_\<session-id\>_/subject/_\<subject-id\>_ where subject_id is any positive integer. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
 
 
 ## Development Environment
