@@ -8,12 +8,12 @@ Redwood consists of three main components:
 
 1. Django web application  
 All pages are served by a Django web application. The admin portal of this application is where experiments can be created and edited.  
-URL to admin portal: http://myserver.university.edu/admin/
+URL to admin portal: `http://myserver.university.edu/admin/`
 
 2. Experiment pages  
 These are the pages that are created for a particular experiment, including the admin and subject pages.  
-URL to admin page: http://myserver.university.edu/session/\<session-id\>/admin  
-URL to subject pages: http://myserver.university.edu/session/_\<session-id\>_/subject/_\<subject-id\>_
+URL to admin page: `http://myserver.university.edu/session/<session-id>/admin`  
+URL to subject pages: `http://myserver.university.edu/session/<session-id>/subject/<subject-id>`
 
 3. Router  
 This is a standalone application that transfers messages between clients during a running experiment.
