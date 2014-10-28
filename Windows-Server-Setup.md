@@ -64,7 +64,8 @@ With:
    * In `C:\Program Files\Apache Software Foundation\Apache2.2\conf\httpd.conf`, uncomment the line: `Include conf/extra/httpd-vhosts.conf`
 
 **11.Install Django**
-   * Download Django 1.4.2 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/Django-1.4.2.zip or https://www.djangoproject.com/download/
+   * Download and run ez_setup.py from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/ez_setup.py
+   * Download Django 1.7.1 from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/Django-1.7.1.zip or https://www.djangoproject.com/download/
    * Unzip and navigate to the resulting folder in a command prompt.
    * run `>setup.py install`
    (This will install Django in your Python installation’s site-packages directory)
