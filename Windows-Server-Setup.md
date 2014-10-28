@@ -69,6 +69,9 @@ With:
    * Unzip and navigate to the resulting folder in a command prompt.
    * run `>setup.py install`
    (This will install Django in your Python installation’s site-packages directory)
+   * Download django-reversion from https://googledrive.com/host/0B-97c_xa0AumT2REUmNWWV96SEE/django-reversion-1.8.4.zip or https://pypi.python.org/pypi/django-reversion/1.8.4
+   * Unzip and navigate to the resulting folder in a command prompt.
+   * run `>setup.py install`
 
 **12.Initialize**
    * Restart Apache
