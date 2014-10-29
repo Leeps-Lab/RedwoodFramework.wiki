@@ -13,8 +13,8 @@ $scope.clock = SynchronizedStopWatch.instance()
     });
 ```
 
-`frequency` takes a number in Hz, indicating the number of 'ticks' per second.  
-`onTick` takes a function which is called on every tick with the tick number as an argument.  
-`duration` takes a number indicating how many seconds the stopwatch should run for.  
-`onComplete` takes a function which is called when the stopwatch is complete (immediately after the final tick)  
+   * `frequency` takes a number in Hz, indicating the number of 'ticks' per second.  
+   * `onTick` takes a function which is called on every tick with the tick number as an argument.  
+   * `duration` takes a number indicating how many seconds the stopwatch should run for.  
+   * `onComplete` takes a function which is called when the stopwatch is complete (immediately after the final tick)  
 
