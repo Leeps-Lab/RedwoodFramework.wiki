@@ -18,3 +18,11 @@ $scope.clock = SynchronizedStopWatch.instance()
    * `duration` takes a number indicating how many seconds the stopwatch should run for.  
    * `onComplete` takes a function which is called when the stopwatch is complete (immediately after the final tick)  
 
+Once the stopwatch has been configured it can be started using the `start` method:
+```
+$scope.clock.start();
+```
+
+A convenience method, `getDurationInTicks` is also available to provide the number of ticks in the given duration.
+
+NOTE: The stopwatch will complete after an integer number of ticks. The number of ticks is calculated as: `Math.floor(duration * frequency)`.
