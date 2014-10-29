@@ -7,7 +7,10 @@ Welcome to the RedwoodFramework wiki!
 ## Experiment Development
 [[Getting Started|Getting Started]]  
 [[Example Walk-through|Discrete Matrix Walkthrough]]  
-[[Redwood Subject|Redwood Subject]]  
 [[Key Concepts|Key Concepts]]  
+
+## API Documentation
+[[Redwood Subject|Redwood Subject]]  
+[[Synchronized Stopwatch|Synchronized Stopwatch]]  
 
 ## Redwood Architecture
