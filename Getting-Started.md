@@ -58,7 +58,7 @@ The first function in your experiment that will be called by the framework is th
 
 ## Gotchas
 ### Timeouts
-the only timeout function that should be called from an experiment is rs.timeout. Calling either the native JavaScript timeout or the angular $timeout functions will potentially cause issues especially if a subject page is refreshed as these timeouts cannot be controlled by the redwood framework.
+JavaScript's native timer functions, `setTimeout` and `setInterval`, should not be used in redwood experiments and neither should AngularJS's $timeout provider. Using any of these timers will potentially cause issues especially if a subject page is refreshed as they cannot be controlled by the redwood framework. Redwood provides its own timeout function, `rs.timeout`, that can be used instead. It also provides a syncrhonizedStopWatch service which can be used in particular cases. Please read the page on timers for more details.
 ### User input
 
 State changes: in order to keep an experiment from breaking on page refreshes, all user input should be handled using redwood messages. So, when the user clicks a button for instance, no state change should take place immediately. Instead, a message should be sent using rs.trigger or rs.send, and then only when that message is received should any state change take place.
