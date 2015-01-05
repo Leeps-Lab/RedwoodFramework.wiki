@@ -2,15 +2,15 @@ There is often a need to use timers in experiments for things like automatically
 
 The simpler of the two is the _timeout_ function `RedwoodSubject.timeout(...)` which behaves in the same way as the JavaScript setTimeout function except that it is integrated into the redwood framework so that things like page refreshes are handled safely. The _timeout_ function is useful for adhoc delays and timing-related functions and does not include synchronization between subjects. For example, it would be useful when needing to disable a particular subject's inputs for a period of time.
 
-For more demanding requirements such as a continuous time-based experiment, Redwood includes a SynchronizedStopwatch service. This service provides a stream of timed _ticks_ that are synchronized between multiple subjects. _SynchronizedStopwatch is a separate service which needs to be included in the experiment controller when required, as shown in the Continuous Matrix example:
+For more demanding requirements such as a continuous time-based experiment, Redwood includes a SynchronizedStopwatch service. This service provides a stream of timed _ticks_ that are synchronized between multiple subjects. _SynchronizedStopwatch_ is a separate service which needs to be included in the experiment controller when required, as shown in the Continuous Matrix example:
 ```
 Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", 'SynchronizedStopWatch', function($rootScope, $scope, rs, SynchronizedStopWatch) {
 ```
-An instance of a stopwatch is created using the getInstance function. The stopwatch can then be can then be configured by setting a number of parameters as follows:
+An instance of a stopwatch is created using the getInstance function. The stopwatch can then be configured by setting a number of parameters as follows:
 ```
 $scope.clock = SynchronizedStopWatch.instance()
     .frequency(CLOCK_FREQUENCY)
-    .onTick(function(tickNumber) { /*do stuff*/ })
+    .onTick(function(tickNumber, timeLapsed_s, timeRemaining_s) { /*do stuff*/ })
     .duration(rs.config.period_length_s)
     .onComplete(function() {
         rs.trigger("simulation_complete");
@@ -21,11 +21,21 @@ $scope.clock = SynchronizedStopWatch.instance()
    * `onTick` takes a function which is called on every tick with the tick number as an argument.  
    * `duration` takes a number indicating how many seconds the stopwatch should run for.  
    * `onComplete` takes a function which is called when the stopwatch is complete (immediately after the final tick)  
+   * `subjects` takes an array of subject id's specifying which subjects to synchronize with.
 
 Once the stopwatch has been configured it can be started using the `start` method:
 ```
 $scope.clock.start();
 ```
+It can also be subsequently paused and resumed using:
+```
+$scope.clock.pause();
+$scope.clock.resume();
+```
+
+The stopwatch starts at `t = 0` meaning the first call to the `onTick` callback will have arguments `(0, 0, duration)`.
+
+If the stopwatch is not running, it can be manually advanced by a single tick using the method `doNextTick`. This will cause the next tick to be executed including synchronizing subjects and calling the `onTick` callback. This is sometimes useful if the first tick (t = 0) needs to be executed for initialization purposes before the timer is actually started.
 
 A convenience method, `getDurationInTicks` is also available to provide the number of ticks in the given duration.
 
