@@ -57,5 +57,5 @@ The Redwood JavaScript framework is based on AngularJS which is well suited to t
 The first function in your experiment that will be called by the framework is that passed to rs.on_load. This is where experiment initialization should take place. At this point the page has loaded and all required variables are available such as rs.config, rs.subjects, etc.
 
 # Next Steps
-[[Example Walk-through|Discrete Matrix Walkthrough]]
+[[Example Walk-through|Discrete Matrix Walkthrough]]  
 [[Gotchas|Gotchas]]
