@@ -13,7 +13,7 @@ To achieve this, Redwood consists of three main components:
 ### Using Redwood
 As an experimenter, the first step to using Redwood is to install the system on a server or personal computer. Redwood can be installed on either [[Windows|Windows Server Setup]] or [[Ubuntu Linux|Ubuntu Server Setup]]. It is recommended to use a dedicated machine or Virtual Machine to run Redwood since it requires some configuration which might not be desirable on a general-use personal computer. These include things like running the Apache Web Server service, adding several system environment variables, etc.
 
-Once the setup steps have been successfully completed the system should be installed and ready to use. At this point it is recommended to read the [[Getting Started|Getting Started]] page for more details on the structure of Redwood and also how to create your first experiment.
+Once the setup steps have been successfully completed the system should be installed and ready to use. At this point it is recommended to read the [[Getting Started|Getting Started]] page for more details on the structure of Redwood and also how to create your first experiment. The best way to start a new experiment is from an existing example experiment. A walk-through of an example experiment called Discrete Matrix is available [[here|Discrete Matrix Walkthrough]] and a set of other example experiments is available on the [[website|http://redwoodadmin.github.io/RedwoodFramework/]] for download. In order to use one of these experiments, download and unzip the file, create a new experiment, and then upload the .json file to the new experiment by clicking 'Choose File' and then 'Upload Experiment'. 
 
 ## Setup Redwood
 [[Windows|Windows Server Setup]]  
