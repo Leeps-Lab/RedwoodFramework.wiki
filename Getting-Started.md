@@ -51,21 +51,11 @@ A more user-friendly text editor can be used to develop javascript and html and 
 ### Direct server access
 If direct access to editing server files is available, the experiment can be changed to include files directly from the server during development. Editing and saving the files in an IDE/text editor, will then update the experiment without the need for copy paste.
 
-## Framework
+## JavaScript Framework Overview
 The Redwood JavaScript framework is based on AngularJS which is well suited to the dynamic needs of experiment pages. It allows all of the display logic to be written in html and angular directives leaving only experiment logic in the controller. The controller is where all experiment state and experiment ‘rules’ should be defined and should not contain any code that directly manipulates the DOM (ie, should not contain any jQuery that modifies the html). Most jQuery can be avoided by simply using angular directives in the html and when jQuery is required it should only be used in directives.
 
 The first function in your experiment that will be called by the framework is that passed to rs.on_load. This is where experiment initialization should take place. At this point the page has loaded and all required variables are available such as rs.config, rs.subjects, etc.
 
-## Gotchas
-### Timers
-
-**WARNING!!!**  
-JavaScript's native timer functions, `setTimeout` and `setInterval`, should not be used in redwood experiments and neither should AngularJS's $timeout provider or any other timer functions from libraries such as jQuery. Using any of these timers will likely cause issues especially if a subject page is refreshed as they cannot be controlled by the redwood framework. Redwood provides its own timeout function, `rs.timeout`, that can be used instead. It also provides a syncrhonizedStopWatch service which can be used in particular cases. Please read the page on timers for more details.
-### User input
-
-State changes: in order to keep an experiment from breaking on page refreshes, all user input should be handled using redwood messages. So, when the user clicks a button for instance, no state change should take place immediately. Instead, a message should be sent using rs.trigger or rs.send, and then only when that message is received should any state change take place.
-
-Double-input: It is often necessary to prevent the user from submitting an input twice, before the first one has been processed. A general pattern to prevent this could be: disable the input when the user clicks on it (before sending the message), and then enable it again after processing the message.
-
 # Next Steps
 [[Example Walk-through|Discrete Matrix Walkthrough]]
+[[Gotchas|Gotchas]]
