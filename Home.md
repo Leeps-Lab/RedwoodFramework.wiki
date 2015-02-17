@@ -27,5 +27,3 @@ Once the setup steps have been successfully completed the system should be insta
 ## API Documentation
 [[Redwood Subject|Redwood Subject]]  
 [[Synchronized Stopwatch|Synchronized Stopwatch]]  
-
-## Redwood Architecture
