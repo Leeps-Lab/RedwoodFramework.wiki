@@ -6,7 +6,7 @@ To achieve this, Redwood consists of three main components:
   * A Django application to manage and host experiments
     * This application is written in Python and is hosted on an Apache Web Server.
   * A Router application to provide messaging between browsers and the server during an experiment
-    * This application is written in GoLang and runs a standalone process.
+    * This application is written in GoLang and runs as a standalone process.
   * A JavaScript framework to allow an experiment developer to interact with the Redwood system.
     * This a set of JavaScript files that are included in each experiment HTML page.
 
