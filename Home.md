@@ -8,7 +8,7 @@ To achieve this, Redwood consists of three main components:
   * A Router application to provide messaging between browsers and the server during an experiment
     * This application is written in GoLang and runs as a standalone process.
   * A JavaScript framework to allow an experiment developer to interact with the Redwood system.
-    * This a set of JavaScript files that are included in each experiment HTML page.
+    * This is a set of JavaScript files that are included in each experiment's HTML pages.
 
 ### Using Redwood
 As an experimenter, the first step to using Redwood is to install the system on a server or personal computer. Redwood can be installed on either [[Windows|Windows Server Setup]] or [[Ubuntu Linux|Ubuntu Server Setup]]. It is recommended to use a dedicated machine or Virtual Machine to run Redwood since it requires some configuration which might not be desirable on a general-use personal computer. These include things like running the Apache Web Server service, adding several system environment variables, etc.
