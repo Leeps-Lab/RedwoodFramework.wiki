@@ -23,7 +23,7 @@ During a running experiment, the client browsers (admin and subjects) load the e
 
 ## Add a new experiment
 
-To add a new experiment, go to /admin/expecon/experiment/ as show below.
+To add a new experiment, go to ``http://myserver.university.edu/admin/expecon/experiment/` as show below.
 
 ![Select Experiment Page](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/select_experiment_page.png)
 
@@ -40,9 +40,17 @@ The easiest way to build an experiment is to start with one of the example exper
 NOTE: At this stage the upload process only works on an existing, saved experiment.
 
 ## Run the experiment
-You can now add a session to the experiment so that it can be run. At the bottom of the page click 'Add another session' and then save (ctrl+s). This will result in a 'View on site' link being displayed. Clicking this link should open the experiment admin page. The admin page is where the experimenter controls the experiment. The page provides buttons to start, pause, and reset the experiment and a table showing all connected subjects. It also allows a configuration file to be uploaded.
+You can now add a session to the experiment so that it can be run. At the bottom of the page click 'Add another session' and then save (ctrl+s). This will result in a 'View on site' link being displayed. Clicking this link should open the experiment admin page which should similar to the page shown below.
 
-All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url `http://myserver.university.edu/session/<session-id>/subject/<subject-id>` where `<subject_id>` should be replaced with any positive integer unique to each subject. Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
+![Admin Page](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/admin_page.png)
+
+The admin page is where the experimenter controls the experiment. The page provides buttons to start, pause, and reset the experiment and a table showing all connected subjects. It also allows a configuration file to be uploaded.
+
+All example experiments are bundled with a default configuration file. The first thing to do next is upload the example config.csv file. Under 'config' on the admin page, click upload file and select the .csv file. Subjects can now be added by opening browser pages to the url `http://myserver.university.edu/session/<session-id>/subject/<subject-id>` where `<subject_id>` should be replaced with any positive integer unique to each subject. Newly added subjects should see a 'wait' page that looks similar to page shown below.
+
+![Wait Page](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/wait_page.png)
+
+Once the required subjects have been added, the experiment can be started on the admin page by clicking _Start Session_
 
 
 ## Development Environment
