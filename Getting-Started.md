@@ -33,7 +33,7 @@ Then follow the steps below:
 2. Select an 'experimenter' and a name for the experiment.  
 3. Save the experiment by pressing ctrl+S  
 
-This will create a blank experiment. It can be edited using the text areas provided, otherwise an existing experiment, such as one of the example experiments on the website, can be uploaded.
+This will create a blank experiment that can be edited using the text areas provided. An existing experiment can also be uploaded, such as one of the example experiments on the [[website|http://redwoodadmin.github.io/RedwoodFramework/]].
 
 ## Upload Example Experiments
 The easiest way to build an experiment is to start with one of the example experiments from the Redwood website which can be found at [[http://redwoodadmin.github.io/RedwoodFramework/]]. Clicking one of the experiment links will download a zip file including a .json file and a .csv file. The .json file contains the code for the experiment and can be uploaded via the Django admin portal. In the admin portal, open an existing experiment and click 'choose file' from the row of buttons at the top the page. Select the .json file and click 'Upload Experiment'.
