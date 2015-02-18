@@ -23,7 +23,11 @@ During a running experiment, the client browsers (admin and subjects) load the e
 
 ## Add a new experiment
 
-To add a new experiment, go to the admin portal and click on 'experiments'. Then follow the steps below:  
+To add a new experiment, go to /admin/expecon/experiment/ as show below.
+
+![Select Experiment Page](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/select_experiment_page.png)
+
+Then follow the steps below:  
 
 1. Click 'Add experiment' in the top right  
 2. Select an 'experimenter' and a name for the experiment.  
