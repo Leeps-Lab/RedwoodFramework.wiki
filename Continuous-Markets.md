@@ -1,0 +1,1 @@
+![Continuous Markets](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/continuous_markets.png)
