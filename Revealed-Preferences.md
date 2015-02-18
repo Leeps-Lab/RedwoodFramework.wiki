@@ -1,0 +1,1 @@
+![Revealed Preferences](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/revealed_preferences.png)
