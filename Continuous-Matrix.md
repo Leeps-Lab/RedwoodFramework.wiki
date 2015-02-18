@@ -1,0 +1,1 @@
+![Continuous Matrix](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/continuous_matrix.png)
