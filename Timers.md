@@ -1,9 +1,9 @@
 There is often a need to use timers in experiments for things like automatically advancing the period after a certain amount of time, or restricting input for a certain amount of time, etc. However, as mentioned in the [[Gotchas|Gotchas]] page, the use of timers can be problematic. The reason for this is as follows:
 
-## Limitation
+## Limitations
 Redwood is based on a messaging framework where clients (subject and admin browsers) send messages to the router (running on the redwood server). The router then echoes these messages to all other clients. The state of a running experiment is defined by the set of messages that have been sent from clients to the server. When a client page is refreshed, the router will resend the entire message queue to that client and it is expected that this will be sufficient to restore the state of the client. Any functionality that executes in response to events other than messages (eg. user input events, JavaScript timer events, etc) will not be executed when the message queue is replayed. For this reason it is imperative that all functionality that involves a change of subject state should be executed in response to a message.
 
-## Solution
+## Solutions
 Redwood provides two timing-related features to replace the use of native timing functions.
 
 ### Redwood Timeout
