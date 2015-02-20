@@ -26,6 +26,11 @@ Once the setup steps have been successfully completed the system should be insta
 
 ## Example Experiments
 [[Discrete Matrix|Discrete Matrix]]
+[[Continuous Matrix|Continuous Matrix]]
+[[Continuous Markets|Continuous Markets]]
+[[Revealed Preferences|Revealed Preferences]]
+[[Survival|Survival]]
+[[Ultimatum Game|Ultimatum Game]]
 
 ## API Documentation
 [[Redwood Subject|Redwood Subject]]  
