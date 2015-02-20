@@ -24,6 +24,9 @@ Once the setup steps have been successfully completed the system should be insta
 [[Example Walk-through|Discrete Matrix Walkthrough]]  
 [[Key Concepts|Key Concepts]]  
 
+## Example Experiments
+[[Discrete Matrix|Discrete Matrix]]
+
 ## API Documentation
 [[Redwood Subject|Redwood Subject]]  
 [[Synchronized Stopwatch|Synchronized Stopwatch]]  
