@@ -30,7 +30,7 @@ Once the setup steps have been successfully completed the system should be insta
 [[Continuous Markets|Continuous Markets]]  
 [[Revealed Preferences|Revealed Preferences]]  
 [[Survival|Survival]]  
-[[Ultimatum Game|Ultimatum Game]]  
+[[Ultimatum|Ultimatum]]  
 
 ## API Documentation
 [[Redwood Subject|Redwood Subject]]  
