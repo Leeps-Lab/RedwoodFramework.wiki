@@ -20,7 +20,7 @@ rs.on("ready", function() {
 If a normal, non-redwood timeout function had been used, subjects could simply refresh their browser to get another 5 seconds to look at the image. However the redwood timeout function handles these scenarios correctly.
 
 ### SynchronizedStopwatch Service
-For more demanding requirements such as a continuous time-based experiment, Redwood includes a SynchronizedStopwatch service. This service provides a stream of timed _ticks_ that are synchronized between multiple subjects. _SynchronizedStopwatch_ is a separate service which needs to be included in the experiment controller when required, as shown in the Continuous Matrix example:
+For more demanding requirements such as a continuous time-based experiment, Redwood includes a SynchronizedStopwatch service. This service provides a stream of timed _ticks_ that are synchronized between multiple subjects. _SynchronizedStopwatch_ is a separate service which needs to be included in the experiment controller when required, as shown in the [[Continuous Matrix|https://github.com/RedwoodAdmin/RedwoodFramework/raw/gh-pages/experiments/Continuous%20Matrix.zip]] example:
 ```
 Redwood.controller("SubjectCtrl", ["$rootScope", "$scope", "RedwoodSubject", 'SynchronizedStopWatch', function($rootScope, $scope, rs, SynchronizedStopWatch) {
 ```
