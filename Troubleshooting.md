@@ -5,11 +5,11 @@ Every effort has been made to make Redwood as stable as possible but in some rar
 The router may need to be started or restarted for a number of reasons. Either it doesn't start automatically when the server boots, or it has either crashed or stalled.
 **Ubuntu**  
 The Redwood router runs as a service and can be controlled using the following command in a terminal.
-start: `$service redwood-router start`
-stop: `$service redwood-router stop`
+start: `$service redwood-router start`  
+stop: `$service redwood-router stop`  
 restart: `$service redwood-router restart`
 
 **Windows**  
 In Windows the Redwood router simply runs as a desktop application.
-start: double click on `/redwood/go/bin/expecon-router.exe`
+start: double click on `/redwood/go/bin/expecon-router.exe`  
 stop: close the window named "expecon-router"
