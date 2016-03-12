@@ -1,5 +1,9 @@
 Follow these steps to setup Redwood on Ubuntu.
 
+Setup: 
+- Ensure ports 80 and 8080 are open. 
+
+
 1. Download the [setup script](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/install/ubuntu/apache/setup.sh).  
 2. Open a terminal and navigate to the folder where the script was saved.
 3. Run the script by typing `sudo bash setup.sh`
