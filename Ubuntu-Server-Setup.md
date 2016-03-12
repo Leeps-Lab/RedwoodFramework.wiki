@@ -1,5 +1,5 @@
 Setup: 
-- Ensure ports 80 and 8080 are open. 
+- Install git
 
 
 Follow these steps to setup Redwood on Ubuntu.
