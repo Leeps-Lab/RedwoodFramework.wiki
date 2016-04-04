@@ -14,6 +14,7 @@ Once the virtual machine is running, the site can be accessed locally at [192.16
 ## Notes
 
 * You can log into your virtual machine vis ssh. Via vagrant (`vagrant ssh`), or your preferred terminal (`ssh vagrant@127.0.0.1:2222`, usr/pwd vagrant/vagrant). 
+- It might be needed to run an extra command to finish setup. Ssh into local machine and cd into var/www/redwood and run `python manage.py collectstatic`. You may also need to run `python manage.py createsuperuser` in var/www/redwood/ to set up login info.
 * You may need to start the redwood router every time you start the virtual machine. You can do this by SSHing `sudo start redwood-router`.
 * Some links may lead to example.com. You can fix this by editing the Sites from the admin interface and changing example.com to 192.168.33.10 (or whatever hostname you are using).
 * The command `vagrant destroy` is distinct from `halt`, it  "*stops the running machine Vagrant is managing and destroys all resources that were created during the machine creation process. After running this command, your computer should be left at a clean state, as if you never created the guest machine in the first place*". Helpful for resetting your environment. 
@@ -22,4 +23,8 @@ Once the virtual machine is running, the site can be accessed locally at [192.16
 
 - On first vagrant up, do you get into what looks like an infinate loop? If yes, then stop the loop with ctrl+c , and do vagrant up.
 - If on first vagrant up,  `http://192.168.33.10/admin/` leads you to a 404 apache error, run vagrant halt + vagrant up. 
+- After ssh'ing into the vagrant vm, some report trouble accessing the file directory, pro-tip on this 
+	`cd ../..`
+	`pwd`
+	`ls`
 
