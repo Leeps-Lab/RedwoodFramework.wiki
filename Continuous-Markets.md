@@ -4,4 +4,4 @@ This experiment is a great example of the flexibility of Redwood in terms of use
 
 ![Continuous Markets](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/continuous_markets.png)
 
-The source code can be downloaded from the [[webpage|http://redwoodadmin.github.io/RedwoodFramework/]] 
+The source code can be downloaded from the [[webpage|http://redwoodadmin.github.io/RedwoodFramework/]]

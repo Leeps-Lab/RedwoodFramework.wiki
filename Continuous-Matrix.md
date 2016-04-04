@@ -6,4 +6,4 @@ A screenshot of the main subject page is shown below.
 
 ![Continuous Matrix](https://github.com/RedwoodAdmin/RedwoodFramework/raw/master/docs/images/continuous_matrix.png)
 
-The source code can be downloaded from the [[webpage|http://redwoodadmin.github.io/RedwoodFramework/]] 
+The source code can be downloaded from the [[webpage|http://redwoodadmin.github.io/RedwoodFramework/]]
