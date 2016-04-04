@@ -7,7 +7,7 @@ It is often helpful to run Redwood locally for development and testing.
 5. Follow the installation instructions provided by your terminal. This will install a virtual machine with an isolated instance of redwood running on it.
 6. You can shut down the virtual machine using `vagrant halt`.
 7. You can start the virtual machine again using `vagrant up`.
-8. To add an experiment, clone the experiment repository to /var/www/redwood/static/experiments, then create a new experiment in the admin interface and upload the manifest.json file included in the experiment repository.
+8. To add an experiment, clone the experiment repository to /www/redwood/static/experiments, then create a new experiment in the admin interface and upload the manifest.json file included in the experiment repository.
 
 Once the virtual machine is running, the site can be accessed locally at [192.168.33.10/admin](192.168.33.10/admin).
 
