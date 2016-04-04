@@ -17,7 +17,7 @@ Once the setup steps have been successfully completed the system should be insta
 
 ## Setup Redwood
 [[Windows|Windows Server Setup]]  
-[[Ubuntu|Ubuntu Server Setup]]
+[[Ubuntu|Ubuntu Server Setup]]  
 [[Setting up a local Redwood development environment|Local Redwood Development Environment]]
 
 ## Experiment Development

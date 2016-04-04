@@ -16,7 +16,7 @@ Once the virtual machine is running, the site can be accessed locally at [192.16
 * You can log into your virtual machine vis ssh. Via vagrant (`vagrant ssh`), or your preferred terminal (`ssh vagrant@127.0.0.1:2222`, usr/pwd vagrant/vagrant). 
 * You may need to start the redwood router every time you start the virtual machine. You can do this by SSHing `sudo start redwood-router`.
 * Some links may lead to example.com. You can fix this by editing the Sites from the admin interface and changing example.com to 192.168.33.10 (or whatever hostname you are using).
-* The command `vagrant destroy` is distinct from `halt`, it "*stops the running machine Vagrant is managing and destroys all resources that were created during the machine creation process. After running this command, your computer should be left at a clean state, as if you never created the guest machine in the first place*". Helpful for resetting your environment. 
+* The command `vagrant destroy` is distinct from `halt`, it  "*stops the running machine Vagrant is managing and destroys all resources that were created during the machine creation process. After running this command, your computer should be left at a clean state, as if you never created the guest machine in the first place*". Helpful for resetting your environment. 
 
 ## Gotchas
 
