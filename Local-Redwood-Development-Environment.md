@@ -22,7 +22,7 @@ Once the virtual machine is running, the site can be accessed locally at [192.16
 ## Gotchas
 
 - On first vagrant up, do you get into what looks like an infinate loop? If yes, then stop the loop with ctrl+c , and do vagrant up.
-- If on first vagrant up,  `http://192.168.33.10/admin/` leads you to a 404 apache error, run vagrant halt + vagrant up. 
+- If on first vagrant up,  `http://192.168.33.10/admin/` leads you to a 404 apache error, run vagrant halt + vagrant up.  
 - After ssh'ing into the vagrant vm, some report trouble accessing the file directory, pro-tip on this  
 	`cd ../..`  
 	`pwd`  
