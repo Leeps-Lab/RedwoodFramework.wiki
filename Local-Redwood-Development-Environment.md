@@ -9,7 +9,7 @@ It is often helpful to run Redwood locally for development and testing.
 7. You can start the virtual machine again using `vagrant up`.
 8. To add an experiment, clone the experiment repository to /www/redwood/static/experiments, then create a new experiment in the admin interface and upload the manifest.json file included in the experiment repository.
 
-Once the virtual machine is running, the site can be accessed locally at [192.168.33.10/admin](192.168.33.10/admin).
+Once the virtual machine is running, the site can be accessed locally at `192.168.33.10/admin`.
 
 ## Notes
 
