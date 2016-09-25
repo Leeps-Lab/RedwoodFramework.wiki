@@ -2,7 +2,7 @@ It is often helpful to run Redwood locally for development and testing.
 
 1. Download and install [Virtualbox](https://www.virtualbox.org/wiki/Downloads), for running virtual machines
 2. Download and install [Vagrant](https://www.vagrantup.com/downloads.html), for managing virtual machines
-3. Download and unzip the redwood vagrant files ([here is version 2.2 from April 2016](https://drive.google.com/file/d/0BzX75H6-DbXHN0ZUM2hNbjR4X1U/view?usp=sharing)).
+3. Download and unzip the redwood vagrant files ([here is version 2.2 from September 2016](https://drive.google.com/file/d/0BzX75H6-DbXHN0ZUM2hNbjR4X1U/view?usp=sharing)).
 4. Using the command line/shell, navigate to the unzipped redwood vagrant files directory (`\redwood-2.2-ubuntu-14.04\2.2`) and then run `vagrant up`.
 5. Follow the installation instructions provided by your terminal. This will install a virtual machine with an isolated instance of redwood running on it.
 6. You can shut down the virtual machine using `vagrant halt`.
