@@ -2,7 +2,7 @@ It is often helpful to run Redwood locally for development and testing.
 
 1. Download and install [Virtualbox](https://www.virtualbox.org/wiki/Downloads), for running virtual machines
 2. Download and install [Vagrant](https://www.vagrantup.com/downloads.html), for managing virtual machines
-3. Download and unzip the redwood vagrant files ([here is version 2.2 from April 2016](https://www.dropbox.com/s/ukae52h0twx05fs/redwood-2.2-ubuntu-14.04.zip?dl=0)).
+3. Download and unzip the redwood vagrant files ([here is version 2.2 from April 2016](https://drive.google.com/file/d/0BzX75H6-DbXHN0ZUM2hNbjR4X1U/view?usp=sharing)).
 4. Using the command line/shell, navigate to the unzipped redwood vagrant files directory (`\redwood-2.2-ubuntu-14.04\2.2`) and then run `vagrant up`.
 5. Follow the installation instructions provided by your terminal. This will install a virtual machine with an isolated instance of redwood running on it.
 6. You can shut down the virtual machine using `vagrant halt`.
@@ -22,7 +22,7 @@ Once the virtual machine is running, the site can be accessed locally at `192.16
 
 ## Gotchas
 
-- On first vagrant up, do you get into what looks like an infinate loop? If yes, then stop the loop with ctrl+c , and do vagrant up.
+- On first vagrant up, do you get into what looks like an infinite loop? If yes, then stop the loop with ctrl+c , and do vagrant up.
 - If on first vagrant up,  `http://192.168.33.10/admin/` leads you to a 404 apache error, run vagrant halt + vagrant up.  
 - After ssh'ing into the vagrant vm, some report trouble accessing the file directory, pro-tip on this  
 	`cd ../..`  
