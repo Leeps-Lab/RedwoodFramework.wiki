@@ -28,4 +28,4 @@ Once the virtual machine is running, the site can be accessed locally at `192.16
 	`cd ../..`  
 	`pwd`  
 	`ls`
-
+- "view on site" links to example.com. You need to go to django's admin interface >> Sites >> and change the default site from example.com to your url. 
